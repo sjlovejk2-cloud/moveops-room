@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MoveOps Room</title>
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Project navigation">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">MO</span>
+          <div>
+            <h1>MoveOps Room</h1>
+            <p>이사 프로젝트 상황실</p>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Main">
+          <button class="nav-item active" type="button" aria-label="상황실 보기">
+            <span aria-hidden="true">01</span>
+            상황실
+          </button>
+          <button class="nav-item" type="button" aria-label="요청함 보기">
+            <span aria-hidden="true">02</span>
+            요청함
+          </button>
+          <button class="nav-item" type="button" aria-label="결정 로그 보기">
+            <span aria-hidden="true">03</span>
+            결정 로그
+          </button>
+        </nav>
+
+        <section class="side-summary" aria-label="Project summary">
+          <p class="eyebrow">입주 목표일</p>
+          <strong>2026.09.14</strong>
+          <div class="progress-track" aria-label="Project progress">
+            <span style="width: 58%"></span>
+          </div>
+          <p>전체 진행률 58%</p>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Relocation HQ</p>
+            <h2>가상 사무실에서 담당자를 선택하세요</h2>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" type="button" title="필터" aria-label="필터">F</button>
+            <button class="icon-button" type="button" title="내보내기" aria-label="내보내기">E</button>
+          </div>
+        </header>
+
+        <section class="dashboard-grid">
+          <div class="office-panel">
+            <div class="office-header">
+              <div>
+                <p class="eyebrow">Agent Office</p>
+                <h3>담당자 에이전트</h3>
+              </div>
+              <div class="legend" aria-label="Status legend">
+                <span><i class="dot available"></i>여유</span>
+                <span><i class="dot working"></i>진행</span>
+                <span><i class="dot review"></i>확인</span>
+                <span><i class="dot blocked"></i>막힘</span>
+              </div>
+            </div>
+
+            <div class="office-map" id="agentMap" aria-label="담당자 에이전트 목록"></div>
+          </div>
+
+          <aside class="detail-panel" aria-live="polite">
+            <div class="agent-detail">
+              <p class="eyebrow">Selected Agent</p>
+              <div class="detail-heading">
+                <div class="avatar-large" id="detailInitials">PM</div>
+                <div>
+                  <h3 id="detailName">총괄 PM</h3>
+                  <p id="detailRole">전체 일정, 병목, 승인 관리</p>
+                </div>
+              </div>
+              <dl class="status-list">
+                <div>
+                  <dt>현재 상태</dt>
+                  <dd id="detailStatus">확인 필요</dd>
+                </div>
+                <div>
+                  <dt>진행 업무</dt>
+                  <dd id="detailTask">이번 주 결정 항목 정리</dd>
+                </div>
+                <div>
+                  <dt>미해결</dt>
+                  <dd id="detailOpen">6건</dd>
+                </div>
+              </dl>
+            </div>
+
+            <form class="request-form" id="requestForm">
+              <label for="requestText">요청 내용</label>
+              <textarea id="requestText" name="requestText" rows="5" placeholder="예: 개발팀 좌석에는 모니터암 설치가 가능한 책상이 필요합니다."></textarea>
+
+              <div class="form-row">
+                <label for="priority">우선순위</label>
+                <select id="priority" name="priority">
+                  <option>보통</option>
+                  <option>높음</option>
+                  <option>낮음</option>
+                </select>
+              </div>
+
+              <button class="primary-button" type="submit">요청 전달</button>
+            </form>
+          </aside>
+        </section>
+
+        <section class="ops-grid" aria-label="PM overview">
+          <article class="ops-card">
+            <p class="eyebrow">Blockers</p>
+            <h3>막힌 항목</h3>
+            <ul class="task-list">
+              <li><span>회의실 장비 스펙 확정 지연</span><strong>IT</strong></li>
+              <li><span>창가 좌석 요구 충돌</span><strong>공간</strong></li>
+              <li><span>의자 예산 초과 가능성</span><strong>구매</strong></li>
+            </ul>
+          </article>
+
+          <article class="ops-card">
+            <p class="eyebrow">Approvals</p>
+            <h3>승인 필요</h3>
+            <ul class="task-list">
+              <li><span>추가 회의실 2개 구성</span><strong>D-2</strong></li>
+              <li><span>출입 보안 장비 변경</span><strong>D-4</strong></li>
+              <li><span>라운지 가구 예산 증액</span><strong>D-5</strong></li>
+            </ul>
+          </article>
+
+          <article class="ops-card">
+            <p class="eyebrow">Requests</p>
+            <h3>최근 요청</h3>
+            <ul class="request-list" id="requestList"></ul>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="src/app.js"></script>
+  </body>
+</html>
+
