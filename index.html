@@ -3,114 +3,93 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>MoveOps Room</title>
-    <link rel="stylesheet" href="src/styles.css">
+    <title>본관 사무공간 개선 상황판</title>
+    <link rel="stylesheet" href="src/styles.css?v=3">
   </head>
   <body>
-    <div class="app-shell">
-      <aside class="sidebar" aria-label="Project navigation">
-        <div class="brand">
-          <span class="brand-mark" aria-hidden="true">MO</span>
-          <div>
-            <h1>MoveOps Room</h1>
-            <p>본관 사무공간 개선</p>
-          </div>
+    <main class="control-room">
+      <header class="hero-header">
+        <div class="hero-copy">
+          <p class="eyebrow">시설운영팀 안내</p>
+          <h1>본관 사무공간 개선 상황판</h1>
+          <p>담당자를 선택하고 사무공간 이전 관련 요청이나 질문을 바로 남기세요.</p>
         </div>
 
-        <section class="side-summary" aria-label="Project summary">
+        <aside class="pm-box" aria-label="총괄 담당자">
           <p class="eyebrow">PM</p>
           <strong>김진광 전문원</strong>
-          <p>전체 일정 총괄 및 사전 협의 담당</p>
-        </section>
+          <span>전체 일정 총괄 및 사전 협의 담당</span>
+        </aside>
+      </header>
 
-        <section class="side-summary" aria-label="Department cooperation">
-          <p class="eyebrow">부서 협조</p>
-          <strong>자리 배치 선확정</strong>
-          <p>부서별 이사업체 선정 후 일정에 반영</p>
-        </section>
-      </aside>
+      <section class="status-strip" aria-label="이전 진행상황">
+        <article class="phase-card active">
+          <span>1단계</span>
+          <strong>6월 말 예정</strong>
+          <p>청정수소연구단 이관영 박사님 L5 이동</p>
+        </article>
+        <article class="phase-card">
+          <span>2단계</span>
+          <strong>L3 3521</strong>
+          <p>융합정책팀 이동 및 사무공간 배치 검토</p>
+        </article>
+        <article class="phase-card">
+          <span>3단계</span>
+          <strong>추후 협의</strong>
+          <p>AIX전략실 및 국제사업기획팀 이동</p>
+        </article>
+      </section>
 
-      <main class="workspace">
-        <header class="topbar">
-          <div>
-            <p class="eyebrow">Facilities Operations</p>
-            <h2>시설운영팀 담당자에게 바로 요청하세요</h2>
-          </div>
-        </header>
-
-        <section class="requester-progress" aria-label="현재 진행상황">
-          <div class="requester-copy">
-            <p class="eyebrow">Current Status</p>
-            <h3>단계별 이전 준비 중</h3>
-            <p>각 부서는 사전 자리 배치와 이사업체 선정을 먼저 확정해 주세요.</p>
-          </div>
-
-          <ol class="stage-track" id="stageTrack" aria-label="이전 진행 단계"></ol>
-
-          <div class="requester-metrics" aria-label="업무 요약">
+      <section class="main-board">
+        <section class="office-scene" aria-label="시설운영팀 가상 사무실">
+          <div class="scene-header">
             <div>
-              <strong id="myRequestCount">0</strong>
-              <span>질문사항</span>
+              <p class="eyebrow">Virtual Office</p>
+              <h2>담당자 캐릭터를 선택하세요</h2>
             </div>
-            <div>
-              <strong>3</strong>
-              <span>담당자</span>
-            </div>
-            <div>
-              <strong>3</strong>
-              <span>이전 단계</span>
+            <div class="scene-legend" aria-label="담당 분야">
+              <span>건축</span>
+              <span>설비</span>
+              <span>전기</span>
             </div>
           </div>
+
+          <div class="office-floor" id="agentMap" aria-label="담당자 목록"></div>
         </section>
 
-        <section class="dashboard-grid">
-          <div class="office-panel">
-            <div class="office-header">
+        <aside class="contact-panel" aria-live="polite">
+          <section class="selected-manager">
+            <p class="eyebrow">선택된 담당자</p>
+            <div class="manager-heading">
+              <div class="manager-badge" id="detailInitials">진광</div>
               <div>
-                <p class="eyebrow">Virtual Office</p>
-                <h3>시설운영팀 담당자</h3>
-              </div>
-              <div class="legend" aria-label="Status legend">
-                <span><i class="dot working"></i>진행</span>
-                <span><i class="dot review"></i>협의</span>
-                <span><i class="dot available"></i>접수</span>
+                <h2 id="detailName">김진광 전문원</h2>
+                <p id="detailRole">설비 / 전체 일정 총괄</p>
               </div>
             </div>
 
-            <div class="office-map" id="agentMap" aria-label="담당자 캐릭터 목록"></div>
-          </div>
-
-          <aside class="detail-panel" aria-live="polite">
-            <div class="agent-detail">
-              <p class="eyebrow">Selected Manager</p>
-              <div class="detail-heading">
-                <div class="avatar-large" id="detailInitials">진광</div>
-                <div>
-                  <h3 id="detailName">김진광 전문원</h3>
-                  <p id="detailRole">설비 / 전체 일정 총괄</p>
-                </div>
+            <dl class="manager-meta">
+              <div>
+                <dt>담당</dt>
+                <dd id="detailField">설비</dd>
               </div>
-              <dl class="status-list">
-                <div>
-                  <dt>담당 분야</dt>
-                  <dd id="detailField">설비</dd>
-                </div>
-                <div>
-                  <dt>현재 업무</dt>
-                  <dd id="detailTask">전체 일정 총괄 및 사전 협의</dd>
-                </div>
-                <div>
-                  <dt>전달 현황</dt>
-                  <dd id="detailOpen">0건</dd>
-                </div>
-              </dl>
-            </div>
+              <div>
+                <dt>현재 업무</dt>
+                <dd id="detailTask">전체 일정 총괄 및 사전 협의</dd>
+              </div>
+              <div>
+                <dt>전달</dt>
+                <dd id="detailOpen">0건</dd>
+              </div>
+            </dl>
+          </section>
 
-            <form class="request-form" id="requestForm">
-              <label for="requestText">요청/질문사항</label>
-              <textarea id="requestText" name="requestText" rows="5" placeholder="예: L3 이전 전 사무공간 배치 검토가 필요합니다."></textarea>
+          <form class="request-form" id="requestForm">
+            <label for="requestText">요청/질문사항</label>
+            <textarea id="requestText" name="requestText" rows="5" placeholder="예: L3 이전 좌석 쪽 전원 위치 확인이 필요합니다."></textarea>
 
-              <div class="form-row">
+            <div class="form-grid">
+              <div>
                 <label for="requestType">구분</label>
                 <select id="requestType" name="requestType">
                   <option>질문</option>
@@ -118,43 +97,47 @@
                   <option>협조사항</option>
                 </select>
               </div>
+              <div>
+                <label for="requestPhase">관련 단계</label>
+                <select id="requestPhase" name="requestPhase">
+                  <option>1단계</option>
+                  <option>2단계</option>
+                  <option>3단계</option>
+                  <option>공통</option>
+                </select>
+              </div>
+            </div>
 
-              <button class="primary-button" type="submit">담당자에게 전달</button>
-              <p class="delivery-notice" id="deliveryNotice" role="status"></p>
-            </form>
-          </aside>
-        </section>
+            <button class="primary-button" type="submit">담당자에게 전달</button>
+            <p class="delivery-notice" id="deliveryNotice" role="status"></p>
+          </form>
+        </aside>
+      </section>
 
-        <section class="ops-grid" aria-label="Project overview">
-          <article class="ops-card">
-            <p class="eyebrow">Schedule</p>
-            <h3>이전 일정</h3>
-            <ul class="task-list">
-              <li><span>1단계: 청정수소연구단 이관영 박사님 L5 이동</span><strong>6월 말</strong></li>
-              <li><span>2단계: 융합정책팀 L3 3521 이동</span><strong>L3</strong></li>
-              <li><span>3단계: AIX전략실 및 국제사업기획팀 이동</span><strong>예정</strong></li>
-            </ul>
-          </article>
+      <section class="bottom-grid">
+        <article class="info-panel">
+          <p class="eyebrow">부서별 협조</p>
+          <h2>먼저 확정할 사항</h2>
+          <ul class="plain-list">
+            <li><span>각 부서 사전 자리 배치 완료</span><strong>공통</strong></li>
+            <li><span>부서별 이사업체 직접 선정</span><strong>공통</strong></li>
+            <li><span>김우중 선임 L3 사무공간 배치 검토</span><strong>2단계</strong></li>
+          </ul>
+        </article>
 
-          <article class="ops-card">
-            <p class="eyebrow">Action Items</p>
-            <h3>협조 사항</h3>
-            <ul class="task-list">
-              <li><span>각 부서 사전 자리 배치 완료</span><strong>공통</strong></li>
-              <li><span>부서별 이사업체 직접 선정</span><strong>공통</strong></li>
-              <li><span>L3 사무공간 배치 검토</span><strong>김우중</strong></li>
-            </ul>
-          </article>
+        <article class="info-panel questions-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">질문사항</p>
+              <h2>담당자에게 전달된 내용</h2>
+            </div>
+            <strong id="myRequestCount">0</strong>
+          </div>
+          <ul class="question-list" id="requestList"></ul>
+        </article>
+      </section>
+    </main>
 
-          <article class="ops-card">
-            <p class="eyebrow">Questions</p>
-            <h3>질문사항</h3>
-            <ul class="request-list" id="requestList"></ul>
-          </article>
-        </section>
-      </main>
-    </div>
-
-    <script src="src/app.js"></script>
+    <script src="src/app.js?v=3"></script>
   </body>
 </html>

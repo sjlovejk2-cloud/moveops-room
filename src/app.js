@@ -2,73 +2,46 @@ const agents = [
   {
     id: "architecture",
     shirt: "민수",
-    initials: "조",
+    face: "조",
     name: "조민수 전문원",
     field: "건축",
     role: "건축 / 사무공간 배치 검토",
-    status: "협의 중",
-    statusType: "review",
     task: "L3 사무공간 배치 검토 지원",
+    status: "협의",
     sent: 0,
-    color: "#3875d7",
+    color: "#3b73d9",
+    desk: "도면 검토",
+    motion: "typing",
   },
   {
     id: "equipment",
     shirt: "진광",
-    initials: "김",
+    face: "김",
     name: "김진광 전문원",
     field: "설비",
     role: "설비 / 전체 일정 총괄",
-    status: "진행 중",
-    statusType: "working",
     task: "전체 일정 총괄 및 사전 협의",
+    status: "진행",
     sent: 0,
-    color: "#1d7f76",
+    color: "#137b73",
+    desk: "일정 조율",
+    motion: "walking",
   },
   {
     id: "electric",
     shirt: "병철",
-    initials: "유",
+    face: "유",
     name: "유병철 전문원",
     field: "전기",
     role: "전기 / 전원 및 전기설비 검토",
-    status: "접수 가능",
-    statusType: "available",
-    task: "부서별 전기 관련 요청 접수",
+    task: "전원 위치 및 전기설비 요청 접수",
+    status: "접수",
     sent: 0,
-    color: "#b7791f",
+    color: "#b16a22",
+    desk: "전기 확인",
+    motion: "checking",
   },
 ];
-
-const moveStages = [
-  {
-    title: "1단계",
-    detail: "청정수소연구단 L5 이동",
-    state: "active",
-  },
-  {
-    title: "2단계",
-    detail: "융합정책팀 L3 3521 이동",
-    state: "",
-  },
-  {
-    title: "3단계",
-    detail: "AIX전략실 / 국제사업기획팀",
-    state: "",
-  },
-];
-
-const statusLabels = {
-  available: "접수",
-  working: "진행",
-  review: "협의",
-};
-
-const statusColors = {
-  available: "#2f8f62",
-  working: "#3875d7",
-  review: "#b7791f",
-};
 
 const agentMap = document.querySelector("#agentMap");
 const detailInitials = document.querySelector("#detailInitials");
@@ -80,8 +53,8 @@ const detailOpen = document.querySelector("#detailOpen");
 const requestForm = document.querySelector("#requestForm");
 const requestText = document.querySelector("#requestText");
 const requestType = document.querySelector("#requestType");
+const requestPhase = document.querySelector("#requestPhase");
 const requestList = document.querySelector("#requestList");
-const stageTrack = document.querySelector("#stageTrack");
 const myRequestCount = document.querySelector("#myRequestCount");
 const deliveryNotice = document.querySelector("#deliveryNotice");
 
@@ -91,26 +64,25 @@ let questions = [
     agent: "조민수 전문원",
     field: "건축",
     type: "요청",
+    phase: "2단계",
     text: "김우중 선임 L3 이전 관련 사무공간 배치 검토 요청",
     status: "전달됨",
   },
 ];
 
-function renderStages() {
-  stageTrack.innerHTML = "";
+function createCharacter(agent) {
+  const character = document.createElement("span");
+  character.className = `character ${agent.motion}`;
+  character.setAttribute("aria-hidden", "true");
 
-  moveStages.forEach((stage) => {
-    const item = document.createElement("li");
-    const title = document.createElement("span");
-    const detail = document.createElement("small");
+  character.innerHTML = `
+    <span class="head"><span>${agent.face}</span></span>
+    <span class="arms"><i></i><i></i></span>
+    <span class="shirt" style="background: ${agent.color}">${agent.shirt}</span>
+    <span class="legs"><i></i><i></i></span>
+  `;
 
-    item.className = stage.state;
-    title.textContent = stage.title;
-    detail.textContent = stage.detail;
-
-    item.append(title, detail);
-    stageTrack.appendChild(item);
-  });
+  return character;
 }
 
 function renderAgents() {
@@ -118,31 +90,22 @@ function renderAgents() {
 
   agents.forEach((agent) => {
     const card = document.createElement("button");
-    card.className = `agent-card ${agent.id === selectedAgent.id ? "selected" : ""}`;
+    const name = document.createElement("strong");
+    const role = document.createElement("span");
+    const desk = document.createElement("em");
+    const status = document.createElement("small");
+
+    card.className = `manager-agent ${agent.id === selectedAgent.id ? "selected" : ""}`;
     card.type = "button";
     card.dataset.agentId = agent.id;
     card.setAttribute("aria-label", `${agent.name} 선택`);
 
-    card.innerHTML = `
-      <div class="character" aria-hidden="true">
-        <div class="character-head">
-          <span>${agent.initials}</span>
-        </div>
-        <div class="character-body" style="background: ${agent.color}">
-          <span>${agent.shirt}</span>
-        </div>
-        <div class="character-legs">
-          <i></i>
-          <i></i>
-        </div>
-      </div>
-      <div class="agent-copy">
-        <span class="status-pill" style="background: ${statusColors[agent.statusType]}">${statusLabels[agent.statusType]}</span>
-        <h4>${agent.name}</h4>
-        <p>${agent.role}</p>
-      </div>
-    `;
+    name.textContent = agent.name;
+    role.textContent = agent.role;
+    desk.textContent = agent.desk;
+    status.textContent = agent.status;
 
+    card.append(createCharacter(agent), status, name, role, desk);
     card.addEventListener("click", () => {
       selectedAgent = agent;
       deliveryNotice.textContent = "";
@@ -171,13 +134,17 @@ function renderQuestions() {
 
   questions.forEach((question) => {
     const item = document.createElement("li");
-    const content = document.createElement("span");
+    const body = document.createElement("div");
+    const meta = document.createElement("span");
+    const text = document.createElement("p");
     const owner = document.createElement("strong");
 
-    content.textContent = `[${question.type}] ${question.text}`;
+    meta.textContent = `${question.phase} / ${question.type} / ${question.agent}`;
+    text.textContent = question.text;
     owner.textContent = question.field;
 
-    item.append(content, owner);
+    body.append(meta, text);
+    item.append(body, owner);
     requestList.appendChild(item);
   });
 }
@@ -196,6 +163,7 @@ requestForm.addEventListener("submit", (event) => {
       agent: selectedAgent.name,
       field: selectedAgent.field,
       type: requestType.value,
+      phase: requestPhase.value,
       text,
       status: "전달됨",
     },
@@ -210,7 +178,6 @@ requestForm.addEventListener("submit", (event) => {
   renderQuestions();
 });
 
-renderStages();
 renderAgents();
 renderDetail();
 renderQuestions();
