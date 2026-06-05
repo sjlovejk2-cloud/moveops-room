@@ -12,6 +12,8 @@ const agents = [
     color: "#3b73d9",
     desk: "도면 검토",
     motion: "typing",
+    look: "neat",
+    prop: "blueprint",
   },
   {
     id: "equipment",
@@ -26,6 +28,8 @@ const agents = [
     color: "#137b73",
     desk: "일정 조율",
     motion: "walking",
+    look: "parted",
+    prop: "schedule",
   },
   {
     id: "electric",
@@ -40,6 +44,8 @@ const agents = [
     color: "#b16a22",
     desk: "전기 확인",
     motion: "checking",
+    look: "round",
+    prop: "plug",
   },
 ];
 
@@ -72,14 +78,28 @@ let questions = [
 
 function createCharacter(agent) {
   const character = document.createElement("span");
-  character.className = `character ${agent.motion}`;
+  character.className = `mini-character ${agent.motion} look-${agent.look}`;
   character.setAttribute("aria-hidden", "true");
 
   character.innerHTML = `
-    <span class="head"><span>${agent.face}</span></span>
-    <span class="arms"><i></i><i></i></span>
-    <span class="shirt" style="background: ${agent.color}">${agent.shirt}</span>
-    <span class="legs"><i></i><i></i></span>
+    <span class="mini-shadow"></span>
+    <span class="mini-head">
+      <span class="mini-hair"></span>
+      <span class="mini-face-mark">${agent.face}</span>
+      <span class="mini-eye left"></span>
+      <span class="mini-eye right"></span>
+      <span class="mini-cheek left"></span>
+      <span class="mini-cheek right"></span>
+      <span class="mini-mouth"></span>
+    </span>
+    <span class="mini-arm left"></span>
+    <span class="mini-arm right"></span>
+    <span class="mini-body" style="background: ${agent.color}">
+      <span class="mini-collar"></span>
+      <strong>${agent.shirt}</strong>
+    </span>
+    <span class="mini-prop ${agent.prop}"></span>
+    <span class="mini-legs"><i></i><i></i></span>
   `;
 
   return character;
@@ -100,7 +120,9 @@ function renderAgents() {
     card.dataset.agentId = agent.id;
     card.setAttribute("aria-label", `${agent.name} 선택`);
 
+    name.className = "manager-name";
     name.textContent = agent.name;
+    role.className = "manager-role";
     role.textContent = agent.role;
     desk.textContent = agent.desk;
     status.textContent = agent.status;
