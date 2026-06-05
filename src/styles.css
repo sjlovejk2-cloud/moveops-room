@@ -175,23 +175,6 @@ button {
   text-transform: uppercase;
 }
 
-.topbar-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.icon-button {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--ink);
-  background: var(--panel);
-  font-weight: 800;
-}
-
 .requester-progress {
   display: grid;
   grid-template-columns: minmax(260px, 1.1fr) minmax(320px, 2fr) minmax(240px, 0.9fr);
@@ -250,6 +233,10 @@ button {
   background: var(--amber);
 }
 
+.stage-track li.done::before {
+  background: var(--teal);
+}
+
 .stage-track li.done,
 .stage-track li.active {
   color: var(--ink);
@@ -257,6 +244,16 @@ button {
 
 .stage-track span {
   overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stage-track small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -359,7 +356,7 @@ button {
   display: grid;
   grid-template-columns: repeat(3, minmax(150px, 1fr));
   gap: 18px;
-  min-height: 520px;
+  min-height: 430px;
   padding: 28px;
   background:
     linear-gradient(90deg, rgba(16, 24, 32, 0.06) 1px, transparent 1px),
@@ -395,13 +392,15 @@ button {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-rows: auto 1fr;
-  min-height: 148px;
+  gap: 14px;
+  align-content: center;
+  justify-items: center;
+  min-height: 320px;
   border: 1px solid rgba(24, 32, 38, 0.12);
   border-radius: 8px;
-  padding: 16px;
+  padding: 20px;
   background: rgba(255, 255, 255, 0.9);
-  text-align: left;
+  text-align: center;
   transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
@@ -412,25 +411,91 @@ button {
   box-shadow: 0 16px 32px rgba(24, 32, 38, 0.14);
 }
 
-.agent-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
+.character {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 112px;
+  animation: character-bob 1.7s ease-in-out infinite;
 }
 
-.avatar {
+.character-head {
   display: grid;
-  width: 54px;
-  height: 54px;
+  width: 58px;
+  height: 58px;
   place-items: center;
-  border-radius: 8px;
-  color: #ffffff;
+  border: 3px solid #26313a;
+  border-radius: 50%;
+  color: #26313a;
+  background: #f2c9a2;
   font-weight: 800;
 }
 
+.character-head::before,
+.character-head::after {
+  content: "";
+  position: absolute;
+  top: 72px;
+  width: 34px;
+  height: 8px;
+  border-radius: 999px;
+  background: #26313a;
+  transform-origin: center;
+  animation: arm-swing 1.7s ease-in-out infinite;
+}
+
+.character-head::before {
+  left: 14px;
+  transform: rotate(24deg);
+}
+
+.character-head::after {
+  right: 14px;
+  transform: rotate(-24deg);
+  animation-delay: 220ms;
+}
+
+.character-body {
+  display: grid;
+  width: 78px;
+  height: 76px;
+  place-items: center;
+  margin-top: -2px;
+  border: 3px solid #26313a;
+  border-radius: 16px 16px 10px 10px;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.character-legs {
+  display: flex;
+  gap: 14px;
+  margin-top: -2px;
+}
+
+.character-legs i {
+  display: block;
+  width: 12px;
+  height: 48px;
+  border-radius: 999px;
+  background: #26313a;
+  transform-origin: top;
+  animation: leg-step 1.7s ease-in-out infinite;
+}
+
+.character-legs i:nth-child(2) {
+  animation-delay: 240ms;
+}
+
+.agent-copy {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
 .agent-card h4 {
-  margin: 14px 0 4px;
+  margin: 4px 0 0;
   font-size: 18px;
   letter-spacing: 0;
 }
@@ -484,6 +549,39 @@ button {
 
   50% {
     transform: scaleY(1);
+  }
+}
+
+@keyframes character-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes arm-swing {
+  0%,
+  100% {
+    transform: rotate(20deg);
+  }
+
+  50% {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes leg-step {
+  0%,
+  100% {
+    transform: rotate(8deg);
+  }
+
+  50% {
+    transform: rotate(-8deg);
   }
 }
 
@@ -581,6 +679,14 @@ button {
   font-weight: 800;
 }
 
+.delivery-notice {
+  min-height: 20px;
+  margin: 0;
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 800;
+}
+
 .ops-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -672,8 +778,12 @@ button {
     padding: 18px;
   }
 
+  .agent-card {
+    min-height: 280px;
+  }
+
   .stage-track {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
   }
 
   .requester-metrics {
