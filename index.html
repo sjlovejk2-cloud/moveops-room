@@ -54,6 +54,31 @@
           </div>
         </header>
 
+        <section class="requester-progress" aria-label="요청자 진행상황">
+          <div class="requester-copy">
+            <p class="eyebrow">My Request Status</p>
+            <h3 id="requesterHeadline">최근 요청 상태</h3>
+            <p id="requesterSubline">담당자 확인 전입니다.</p>
+          </div>
+
+          <ol class="stage-track" id="stageTrack" aria-label="요청 진행 단계"></ol>
+
+          <div class="requester-metrics" aria-label="내 요청 요약">
+            <div>
+              <strong id="myRequestCount">0</strong>
+              <span>내 요청</span>
+            </div>
+            <div>
+              <strong id="inReviewCount">0</strong>
+              <span>검토 중</span>
+            </div>
+            <div>
+              <strong id="waitingCount">0</strong>
+              <span>확인 대기</span>
+            </div>
+          </div>
+        </section>
+
         <section class="dashboard-grid">
           <div class="office-panel">
             <div class="office-header">
@@ -149,4 +174,3 @@
     <script src="src/app.js"></script>
   </body>
 </html>
-

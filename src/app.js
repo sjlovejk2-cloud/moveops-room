@@ -81,6 +81,8 @@ const statusColors = {
   blocked: "#c74444",
 };
 
+const requestStages = ["접수", "담당자 확인", "조율/검토", "결정/완료"];
+
 const agentMap = document.querySelector("#agentMap");
 const detailInitials = document.querySelector("#detailInitials");
 const detailName = document.querySelector("#detailName");
@@ -92,6 +94,12 @@ const requestForm = document.querySelector("#requestForm");
 const requestText = document.querySelector("#requestText");
 const priority = document.querySelector("#priority");
 const requestList = document.querySelector("#requestList");
+const requesterHeadline = document.querySelector("#requesterHeadline");
+const requesterSubline = document.querySelector("#requesterSubline");
+const stageTrack = document.querySelector("#stageTrack");
+const myRequestCount = document.querySelector("#myRequestCount");
+const inReviewCount = document.querySelector("#inReviewCount");
+const waitingCount = document.querySelector("#waitingCount");
 
 let selectedAgent = agents[0];
 let requests = [
@@ -99,11 +107,17 @@ let requests = [
     agent: "공간기획",
     text: "마케팅팀 근처에 6인 회의실 필요",
     priority: "높음",
+    stage: 2,
+    status: "공간기획 담당자가 좌석 배치안을 조율 중입니다.",
+    updatedAt: "오늘 10:40",
   },
   {
     agent: "IT 네트워크",
     text: "화상회의 장비 표준안 확인 요청",
     priority: "보통",
+    stage: 1,
+    status: "IT 담당자 확인을 기다리고 있습니다.",
+    updatedAt: "어제 16:20",
   },
 ];
 
@@ -165,6 +179,31 @@ function renderRequests() {
   });
 }
 
+function renderRequesterProgress() {
+  const latestRequest = requests[0];
+
+  requesterHeadline.textContent = `최근 요청: ${latestRequest.text}`;
+  requesterSubline.textContent = `${latestRequest.status} 업데이트 ${latestRequest.updatedAt}`;
+  myRequestCount.textContent = requests.length;
+  inReviewCount.textContent = requests.filter((request) => request.stage >= 1 && request.stage < 3).length;
+  waitingCount.textContent = requests.filter((request) => request.stage === 0 || request.stage === 1).length;
+
+  stageTrack.innerHTML = "";
+  requestStages.forEach((stage, index) => {
+    const item = document.createElement("li");
+    const label = document.createElement("span");
+
+    item.className = index < latestRequest.stage ? "done" : "";
+    if (index === latestRequest.stage) {
+      item.className = "active";
+    }
+
+    label.textContent = stage;
+    item.appendChild(label);
+    stageTrack.appendChild(item);
+  });
+}
+
 requestForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -179,6 +218,9 @@ requestForm.addEventListener("submit", (event) => {
       agent: selectedAgent.name,
       text,
       priority: priority.value,
+      stage: 0,
+      status: `${selectedAgent.name}에게 요청이 전달되었습니다.`,
+      updatedAt: "방금",
     },
     ...requests,
   ];
@@ -187,8 +229,10 @@ requestForm.addEventListener("submit", (event) => {
   requestText.value = "";
   renderDetail();
   renderRequests();
+  renderRequesterProgress();
 });
 
 renderAgents();
 renderDetail();
 renderRequests();
+renderRequesterProgress();

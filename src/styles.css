@@ -71,6 +71,7 @@ button {
 
 .brand h1,
 .topbar h2,
+.requester-copy h3,
 .office-header h3,
 .detail-heading h3,
 .ops-card h3 {
@@ -189,6 +190,102 @@ button {
   color: var(--ink);
   background: var(--panel);
   font-weight: 800;
+}
+
+.requester-progress {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.1fr) minmax(320px, 2fr) minmax(240px, 0.9fr);
+  gap: 20px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px 20px;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+.requester-copy h3 {
+  margin-top: 6px;
+  font-size: 22px;
+}
+
+.requester-copy p:last-child {
+  margin: 6px 0 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.stage-track {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage-track li {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.stage-track li::before {
+  content: "";
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-strong);
+}
+
+.stage-track li.done::before {
+  background: var(--teal);
+}
+
+.stage-track li.active::before {
+  background: var(--amber);
+}
+
+.stage-track li.done,
+.stage-track li.active {
+  color: var(--ink);
+}
+
+.stage-track span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.requester-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.requester-metrics div {
+  display: grid;
+  gap: 2px;
+  min-height: 72px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  background: var(--surface);
+}
+
+.requester-metrics strong {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.requester-metrics span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .dashboard-grid {
@@ -549,6 +646,10 @@ button {
     grid-template-columns: 1fr;
   }
 
+  .requester-progress {
+    grid-template-columns: 1fr;
+  }
+
   .ops-grid {
     grid-template-columns: 1fr;
   }
@@ -571,6 +672,14 @@ button {
     padding: 18px;
   }
 
+  .stage-track {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .requester-metrics {
+    grid-template-columns: 1fr;
+  }
+
   .office-map::before,
   .office-map::after {
     display: none;
@@ -581,4 +690,3 @@ button {
     gap: 4px;
   }
 }
-

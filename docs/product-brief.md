@@ -25,6 +25,7 @@ A visual agent workspace for coordinating office relocation requirements, owners
 ## MVP
 
 - 담당자 agent를 클릭해 요청 작성
+- 요청자가 상단에서 현재 진행상황 확인
 - 요청 자동 분류를 가정한 담당자 라우팅
 - 담당자별 상태 표시
 - 전체 프로젝트 진행률 표시
@@ -37,4 +38,3 @@ A visual agent workspace for coordinating office relocation requirements, owners
 - 담당자별 ownership이 첫 화면에서 보임
 - 요청자 관점의 쉬운 진입점
 - PM 관점의 blocker-first dashboard
-

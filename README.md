@@ -25,6 +25,7 @@ Open `index.html` in a browser.
 
 The current prototype includes:
 
+- requester-facing progress summary
 - interactive virtual office layout
 - 담당자 agent cards
 - request submission panel
@@ -55,6 +56,7 @@ The long-term direction is a project operations layer for workplace change:
 
 - request intake by 담당자 agent
 - automatic classification and routing
+- requester-visible progress tracking
 - status synchronization between requesters, owners, and PMs
 - decision log
 - floor-plan-aware requirement mapping
@@ -84,4 +86,3 @@ http://localhost:4173
 ## License
 
 MIT License. See `LICENSE`.
-
