@@ -109,9 +109,12 @@ function createCharacter(agent) {
 
   character.innerHTML = `
     <span class="mini-shadow"></span>
+    <span class="mini-hair-back"></span>
     <span class="mini-head">
       <span class="mini-hair"></span>
-      <span class="mini-face-mark">${agent.face}</span>
+      <span class="mini-bangs"></span>
+      <span class="mini-sideburn left"></span>
+      <span class="mini-sideburn right"></span>
       <span class="mini-eye left"></span>
       <span class="mini-eye right"></span>
       <span class="mini-cheek left"></span>
@@ -123,6 +126,7 @@ function createCharacter(agent) {
     <span class="mini-body" style="background: ${agent.color}">
       <span class="mini-collar"></span>
       <strong>${agent.shirt}</strong>
+      <span class="mini-face-mark">${agent.face}</span>
     </span>
     <span class="mini-prop ${agent.prop}"></span>
     <span class="mini-legs"><i></i><i></i></span>
@@ -151,6 +155,11 @@ function createDeskLayer() {
     item.append(title, detail);
     layer.appendChild(item);
   });
+
+  const aura = document.createElement("span");
+  aura.className = "discussion-aura";
+  aura.innerHTML = "<i></i><i></i><i></i>";
+  layer.appendChild(aura);
 
   return layer;
 }
