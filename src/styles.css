@@ -1,15 +1,36 @@
 :root {
-  --ink: #192027;
-  --muted: #66717a;
-  --line: #d7dee3;
-  --panel: #ffffff;
-  --paper: #f6f8f9;
-  --floor: #dfe8e8;
+  color-scheme: light;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --bg: #f5f5f7;
+  --bg-quiet: #fbfbfd;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-solid: #ffffff;
+  --surface-elevated: rgba(255, 255, 255, 0.94);
+  --surface-muted: rgba(245, 245, 247, 0.72);
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --line: rgba(29, 29, 31, 0.12);
+  --accent: #0071e3;
+  --accent-soft: rgba(0, 113, 227, 0.12);
+  --success: #1d7f43;
+  --warning: #a96300;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 18px 48px rgba(0, 0, 0, 0.10);
+  --shadow-lg: 0 32px 80px rgba(0, 0, 0, 0.14);
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ink: var(--text);
+  --panel: var(--surface);
+  --paper: var(--bg);
+  --floor: #e9eeee;
   --teal: #137b73;
-  --blue: #3b73d9;
-  --amber: #b16a22;
-  --green: #27845c;
-  --shadow: 0 18px 46px rgba(25, 32, 39, 0.12);
+  --blue: #0071e3;
+  --amber: #a96300;
+  --green: var(--success);
+  --shadow: var(--shadow-md);
 }
 
 * {
@@ -20,8 +41,12 @@ body {
   margin: 0;
   min-width: 320px;
   color: var(--ink);
-  background: var(--paper);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 50% -120px, rgba(255, 255, 255, 0.94), transparent 36%),
+    linear-gradient(180deg, var(--bg-quiet), var(--bg) 42%, #eceef2);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
 }
 
 button,
@@ -34,18 +59,25 @@ button {
   cursor: pointer;
 }
 
+button:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 2px;
+}
+
 .control-room {
   display: grid;
-  gap: 18px;
+  gap: 20px;
   width: min(1680px, 100%);
   margin: 0 auto;
-  padding: 24px;
+  padding: 28px;
 }
 
 .hero-header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 20px;
   align-items: stretch;
 }
 
@@ -56,24 +88,35 @@ button {
 .contact-panel,
 .info-panel {
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   background: var(--panel);
   box-shadow: var(--shadow);
+  backdrop-filter: blur(22px) saturate(160%);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .hero-copy,
+  .phase-card,
+  .office-scene,
+  .contact-panel,
+  .info-panel {
+    background: var(--surface-solid);
+  }
 }
 
 .hero-copy {
   display: grid;
   align-content: center;
-  min-height: 170px;
-  padding: 28px;
+  min-height: 210px;
+  padding: 36px;
   background:
-    linear-gradient(90deg, rgba(19, 123, 115, 0.12), transparent 54%),
-    #ffffff;
+    radial-gradient(circle at 18% 0%, rgba(0, 113, 227, 0.16), transparent 30%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.74));
 }
 
 .eyebrow {
   margin: 0;
-  color: var(--teal);
+  color: var(--accent);
   font-size: 12px;
   font-weight: 900;
   letter-spacing: 0;
@@ -82,8 +125,8 @@ button {
 
 .hero-copy h1 {
   margin: 6px 0 8px;
-  font-size: 34px;
-  line-height: 1.18;
+  font-size: clamp(36px, 4vw, 58px);
+  line-height: 1.1;
   letter-spacing: 0;
 }
 
@@ -102,15 +145,19 @@ button {
 
 .hero-copy p:last-child {
   margin: 0;
-  font-size: 17px;
+  max-width: 680px;
+  font-size: 18px;
+  line-height: 1.55;
 }
 
 .pm-box {
   display: grid;
   align-content: center;
-  gap: 8px;
-  padding: 24px;
-  background: #102026;
+  gap: 10px;
+  padding: 28px;
+  background:
+    linear-gradient(145deg, rgba(29, 29, 31, 0.92), rgba(32, 48, 57, 0.92)),
+    #1d1d1f;
   color: #ffffff;
 }
 
@@ -120,36 +167,47 @@ button {
 }
 
 .pm-box strong {
-  font-size: 26px;
+  font-size: 28px;
   letter-spacing: 0;
 }
 
 .status-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 20px;
 }
 
 .phase-card {
   display: grid;
-  gap: 7px;
-  min-height: 130px;
-  padding: 18px;
-  border-left: 6px solid transparent;
+  gap: 8px;
+  min-height: 138px;
+  padding: 22px;
+  transition:
+    transform 180ms var(--ease-standard),
+    box-shadow 180ms var(--ease-standard),
+    border-color 180ms var(--ease-standard);
 }
 
 .phase-card.active {
-  border-left-color: var(--teal);
+  border-color: rgba(0, 113, 227, 0.24);
+  background:
+    linear-gradient(180deg, rgba(0, 113, 227, 0.08), rgba(255, 255, 255, 0.84)),
+    var(--surface);
+}
+
+.phase-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
 }
 
 .phase-card span {
-  color: var(--teal);
+  color: var(--accent);
   font-size: 13px;
   font-weight: 900;
 }
 
 .phase-card strong {
-  font-size: 20px;
+  font-size: 21px;
 }
 
 .phase-card p {
@@ -159,8 +217,8 @@ button {
 
 .main-board {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 430px;
-  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) 440px;
+  gap: 20px;
   align-items: stretch;
 }
 
@@ -173,7 +231,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding: 20px 22px;
+  padding: 24px 26px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -181,7 +239,7 @@ button {
 .selected-manager h2,
 .info-panel h2 {
   margin: 4px 0 0;
-  font-size: 22px;
+  font-size: 24px;
   letter-spacing: 0;
 }
 
@@ -194,24 +252,25 @@ button {
 .scene-legend span {
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 6px 10px;
+  padding: 7px 12px;
   color: var(--muted);
-  background: #ffffff;
+  background: var(--surface-elevated);
   font-size: 13px;
   font-weight: 800;
+  box-shadow: var(--shadow-sm);
 }
 
 .office-floor {
   position: relative;
-  min-height: 720px;
-  padding: 38px;
+  min-height: 760px;
+  padding: 40px;
   overflow: hidden;
   perspective: 980px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0 120px, transparent 120px),
-    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.88), transparent 28%),
-    linear-gradient(90deg, rgba(25, 32, 39, 0.07) 1px, transparent 1px),
-    linear-gradient(rgba(25, 32, 39, 0.07) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0 132px, transparent 132px),
+    radial-gradient(circle at 50% 16%, rgba(255, 255, 255, 0.92), transparent 30%),
+    linear-gradient(90deg, rgba(29, 29, 31, 0.045) 1px, transparent 1px),
+    linear-gradient(rgba(29, 29, 31, 0.045) 1px, transparent 1px),
     var(--floor);
   background-size: 70px 70px;
   box-shadow: inset 0 44px 80px rgba(255, 255, 255, 0.65);
@@ -222,13 +281,14 @@ button {
   position: absolute;
   right: 34px;
   bottom: 28px;
-  border: 1px dashed rgba(25, 32, 39, 0.22);
-  border-radius: 8px;
+  border: 1px dashed rgba(29, 29, 31, 0.18);
+  border-radius: var(--radius-md);
   padding: 18px 22px;
-  color: rgba(25, 32, 39, 0.54);
-  background: rgba(255, 255, 255, 0.5);
+  color: rgba(29, 29, 31, 0.58);
+  background: rgba(255, 255, 255, 0.56);
   font-size: 14px;
   font-weight: 900;
+  backdrop-filter: blur(12px);
 }
 
 .office-floor::after {
@@ -238,11 +298,11 @@ button {
   right: 24px;
   top: 24px;
   height: 120px;
-  border: 1px solid rgba(25, 32, 39, 0.08);
-  border-radius: 8px;
+  border: 1px solid rgba(29, 29, 31, 0.08);
+  border-radius: var(--radius-md);
   background:
     linear-gradient(90deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.28)),
-    repeating-linear-gradient(90deg, transparent 0 58px, rgba(25, 32, 39, 0.05) 58px 60px);
+    repeating-linear-gradient(90deg, transparent 0 58px, rgba(29, 29, 31, 0.045) 58px 60px);
   transform: rotateX(10deg);
   transform-origin: top;
   z-index: 0;
@@ -261,23 +321,26 @@ button {
   display: grid;
   place-items: center;
   gap: 4px;
-  border: 3px solid rgba(44, 48, 52, 0.78);
-  border-radius: 16px;
-  color: rgba(25, 32, 39, 0.78);
+  border: 1px solid rgba(29, 29, 31, 0.14);
+  border-radius: var(--radius-md);
+  color: rgba(29, 29, 31, 0.78);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(236, 242, 242, 0.94)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(244, 247, 247, 0.9)),
     #ffffff;
-  box-shadow: 0 18px 34px rgba(25, 32, 39, 0.12);
+  box-shadow: var(--shadow-md);
   transform-style: preserve-3d;
+  backdrop-filter: blur(14px) saturate(150%);
 }
 
 .office-desk::before,
 .office-desk::after {
   content: "";
   position: absolute;
-  border: 3px solid rgba(44, 48, 52, 0.72);
-  border-radius: 12px;
-  background: #a8c5c1;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(213, 230, 228, 0.82)),
+    #d4e5e2;
 }
 
 .office-desk strong {
@@ -291,7 +354,7 @@ button {
   z-index: 1;
   color: var(--muted);
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 800;
 }
 
 .pm-desk {
@@ -316,7 +379,7 @@ button {
   width: 44px;
   height: 28px;
   border-radius: 7px;
-  background: #ffffff;
+  background: var(--surface-solid);
 }
 
 .desk-left,
@@ -355,7 +418,7 @@ button {
   width: 42px;
   height: 28px;
   border-radius: 7px;
-  background: #ffffff;
+  background: var(--surface-solid);
 }
 
 .meeting-table {
@@ -388,8 +451,8 @@ button {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--teal);
-  box-shadow: 0 0 0 8px rgba(19, 123, 115, 0.12);
+  background: var(--accent);
+  box-shadow: 0 0 0 8px var(--accent-soft);
   animation: discussion-pulse 1.6s ease-in-out infinite;
 }
 
@@ -421,21 +484,22 @@ button {
   padding: 0;
   background: transparent;
   text-align: center;
-  transition: filter 160ms ease, transform 160ms ease;
+  transition: filter 160ms var(--ease-standard), transform 160ms var(--ease-standard);
 }
 
 .manager-agent:hover,
 .manager-agent.selected {
-  filter: drop-shadow(0 16px 20px rgba(19, 123, 115, 0.24));
+  filter: drop-shadow(0 18px 28px rgba(0, 113, 227, 0.20));
 }
 
 .manager-agent small {
   border-radius: 999px;
   padding: 5px 10px;
   color: #ffffff;
-  background: var(--teal);
+  background: var(--accent);
   font-size: 12px;
   font-weight: 900;
+  box-shadow: 0 8px 22px var(--accent-soft);
 }
 
 .manager-agent[data-agent-id="architecture"] small {
@@ -505,15 +569,16 @@ button {
   top: -6px;
   left: 50%;
   display: none;
-  border: 2px solid #2c3034;
+  border: 1px solid rgba(29, 29, 31, 0.16);
   border-radius: 999px;
   padding: 7px 13px;
-  color: #1f2b30;
-  background: #ffffff;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.92);
   font-size: 13px;
   font-weight: 900;
-  box-shadow: 0 10px 20px rgba(25, 32, 39, 0.12);
+  box-shadow: var(--shadow-sm);
   transform: translateX(-50%);
+  backdrop-filter: blur(14px) saturate(150%);
   z-index: 6;
 }
 
@@ -524,9 +589,9 @@ button {
   bottom: -8px;
   width: 12px;
   height: 12px;
-  border-right: 2px solid #2c3034;
-  border-bottom: 2px solid #2c3034;
-  background: #ffffff;
+  border-right: 1px solid rgba(29, 29, 31, 0.16);
+  border-bottom: 1px solid rgba(29, 29, 31, 0.16);
+  background: rgba(255, 255, 255, 0.92);
   transform: translateX(-50%) rotate(45deg);
 }
 
@@ -535,20 +600,29 @@ button {
 }
 
 .manager-name {
+  border: 1px solid transparent;
   border-radius: 999px;
-  padding: 7px 12px;
-  background: rgba(255, 255, 255, 0.86);
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.9);
   font-size: 19px;
   letter-spacing: 0;
-  box-shadow: 0 8px 18px rgba(25, 32, 39, 0.08);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(12px);
+}
+
+.manager-agent.selected .manager-name {
+  border-color: rgba(0, 113, 227, 0.28);
+  box-shadow: 0 14px 30px var(--accent-soft);
 }
 
 .manager-role {
   max-width: 180px;
-  border-radius: 8px;
+  border: 1px solid rgba(29, 29, 31, 0.08);
+  border-radius: var(--radius-sm);
   padding: 8px 10px;
-  background: rgba(255, 255, 255, 0.76);
+  background: rgba(255, 255, 255, 0.72);
   line-height: 1.35;
+  backdrop-filter: blur(10px);
 }
 
 .manager-agent em {
@@ -556,11 +630,12 @@ button {
   display: inline-block;
   margin-top: 6px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 8px 12px;
-  background: #ffffff;
+  border-radius: var(--radius-sm);
+  padding: 8px 13px;
+  background: var(--surface-elevated);
   font-style: normal;
   font-weight: 800;
+  box-shadow: var(--shadow-sm);
 }
 
 .mini-character {
@@ -1119,8 +1194,8 @@ button {
 .contact-panel {
   display: grid;
   align-content: start;
-  gap: 18px;
-  padding: 20px;
+  gap: 20px;
+  padding: 24px;
   position: sticky;
   top: 18px;
 }
@@ -1137,15 +1212,16 @@ button {
   width: 70px;
   height: 70px;
   place-items: center;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   color: #ffffff;
   font-size: 18px;
   font-weight: 900;
+  box-shadow: var(--shadow-sm);
 }
 
 .manager-meta {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   margin: 18px 0 0;
 }
 
@@ -1153,8 +1229,10 @@ button {
   display: grid;
   grid-template-columns: 80px minmax(0, 1fr);
   gap: 12px;
-  border-top: 1px solid var(--line);
-  padding-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  background: var(--surface-muted);
 }
 
 .manager-meta dt {
@@ -1166,11 +1244,12 @@ button {
 .manager-meta dd {
   margin: 0;
   font-weight: 800;
+  overflow-wrap: anywhere;
 }
 
 .request-form {
   display: grid;
-  gap: 12px;
+  gap: 14px;
 }
 
 .request-form label {
@@ -1183,29 +1262,35 @@ button {
 .request-form select {
   width: 100%;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 12px;
+  border-radius: var(--radius-sm);
+  padding: 13px 14px;
   color: var(--ink);
-  background: #ffffff;
+  background: var(--surface-elevated);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  transition:
+    border-color 160ms var(--ease-standard),
+    box-shadow 160ms var(--ease-standard),
+    background-color 160ms var(--ease-standard);
 }
 
 .request-form textarea:focus,
 .request-form select:focus {
-  outline: 3px solid rgba(19, 123, 115, 0.16);
-  border-color: var(--teal);
+  outline: 3px solid var(--accent-soft);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(0, 113, 227, 0.08), var(--shadow-sm);
 }
 
 .dooray-preview {
   display: grid;
   gap: 7px;
-  border: 1px solid rgba(19, 123, 115, 0.24);
-  border-radius: 8px;
-  padding: 12px;
-  background: rgba(19, 123, 115, 0.08);
+  border: 1px solid rgba(0, 113, 227, 0.18);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  background: var(--accent-soft);
 }
 
 .dooray-preview span {
-  color: var(--teal);
+  color: var(--accent);
   font-size: 12px;
   font-weight: 900;
 }
@@ -1224,17 +1309,31 @@ button {
 
 .primary-button {
   min-height: 48px;
-  border: 0;
-  border-radius: 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
   color: #ffffff;
-  background: var(--teal);
+  background: var(--accent);
   font-weight: 900;
+  box-shadow: 0 12px 30px var(--accent-soft);
+  transition:
+    transform 160ms var(--ease-standard),
+    box-shadow 160ms var(--ease-standard),
+    background-color 160ms var(--ease-standard);
+}
+
+.primary-button:hover {
+  box-shadow: 0 16px 34px var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.primary-button:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .delivery-notice {
   min-height: 20px;
   margin: 0;
-  color: var(--teal);
+  color: var(--accent);
   font-size: 13px;
   font-weight: 900;
 }
@@ -1242,11 +1341,11 @@ button {
 .bottom-grid {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
-  gap: 18px;
+  gap: 20px;
 }
 
 .info-panel {
-  padding: 20px;
+  padding: 24px;
 }
 
 .panel-heading {
@@ -1258,19 +1357,20 @@ button {
 
 .panel-heading > strong {
   display: grid;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   place-items: center;
   border-radius: 50%;
   color: #ffffff;
-  background: var(--teal);
+  background: var(--accent);
   font-size: 18px;
+  box-shadow: 0 10px 26px var(--accent-soft);
 }
 
 .plain-list,
 .question-list {
   display: grid;
-  gap: 12px;
+  gap: 10px;
   margin: 18px 0 0;
   padding: 0;
   list-style: none;
@@ -1283,8 +1383,10 @@ button {
   justify-content: space-between;
   gap: 14px;
   min-height: 48px;
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  background: var(--surface-muted);
 }
 
 .plain-list strong,
@@ -1293,7 +1395,7 @@ button {
   border-radius: 999px;
   padding: 5px 9px;
   color: #ffffff;
-  background: #35414a;
+  background: #3a3a3c;
   font-size: 12px;
 }
 
@@ -1312,6 +1414,51 @@ button {
   color: var(--ink);
   font-weight: 800;
   line-height: 1.4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #08080a;
+    --bg-quiet: #111114;
+    --surface: rgba(28, 28, 30, 0.76);
+    --surface-solid: #1c1c1e;
+    --surface-elevated: rgba(44, 44, 46, 0.86);
+    --surface-muted: rgba(44, 44, 46, 0.5);
+    --text: #f5f5f7;
+    --muted: #a1a1a6;
+    --line: rgba(245, 245, 247, 0.14);
+    --accent: #2997ff;
+    --accent-soft: rgba(41, 151, 255, 0.16);
+    --floor: #202729;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 50% -120px, rgba(70, 80, 92, 0.42), transparent 34%),
+      linear-gradient(180deg, var(--bg-quiet), var(--bg));
+  }
+
+  .hero-copy {
+    background:
+      radial-gradient(circle at 18% 0%, rgba(41, 151, 255, 0.16), transparent 30%),
+      linear-gradient(135deg, rgba(44, 44, 46, 0.86), rgba(28, 28, 30, 0.78));
+  }
+
+  .office-floor::before,
+  .manager-name,
+  .manager-role,
+  .work-bubble,
+  .work-bubble::after {
+    background: rgba(44, 44, 46, 0.86);
+  }
+
+  .office-desk {
+    color: var(--text);
+    background:
+      linear-gradient(180deg, rgba(58, 58, 60, 0.9), rgba(38, 44, 45, 0.9)),
+      var(--surface-solid);
+  }
 }
 
 @media (max-width: 1100px) {
