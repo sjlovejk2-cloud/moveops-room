@@ -262,7 +262,7 @@ select:focus-visible {
 
 .office-floor {
   position: relative;
-  min-height: 790px;
+  min-height: 620px;
   padding: 40px;
   overflow: hidden;
   perspective: 1400px;
@@ -327,8 +327,8 @@ select:focus-visible {
   position: absolute;
   left: 7%;
   right: 7%;
-  top: 202px;
-  bottom: 64px;
+  top: 168px;
+  bottom: 46px;
   border: 1px solid rgba(29, 29, 31, 0.08);
   border-radius: 42px;
   background:
@@ -350,7 +350,7 @@ select:focus-visible {
   left: 42px;
   right: 42px;
   top: 34px;
-  height: 188px;
+  height: 152px;
   border: 1px solid rgba(29, 29, 31, 0.08);
   border-radius: 30px;
   background:
@@ -413,30 +413,30 @@ select:focus-visible {
 .zone-pm {
   left: 50%;
   top: 44px;
-  width: 230px;
-  height: 80px;
+  width: 202px;
+  height: 70px;
   transform: translateX(-50%) rotateX(8deg) translateZ(24px);
 }
 
 .zone-architecture {
   left: 7%;
-  top: 270px;
-  width: 210px;
-  height: 82px;
+  top: 214px;
+  width: 180px;
+  height: 70px;
 }
 
 .zone-electric {
   right: 7%;
-  top: 300px;
-  width: 210px;
-  height: 82px;
+  top: 236px;
+  width: 180px;
+  height: 70px;
 }
 
 .zone-meeting {
   left: 50%;
-  bottom: 86px;
-  width: 250px;
-  height: 74px;
+  bottom: 58px;
+  width: 218px;
+  height: 64px;
   transform: translateX(-50%) rotateX(8deg) translateZ(24px);
 }
 
@@ -463,37 +463,37 @@ select:focus-visible {
 
 .route-line-pm {
   left: 46%;
-  top: 238px;
-  width: 210px;
+  top: 190px;
+  width: 176px;
   transform: rotate(90deg);
 }
 
 .route-line-architecture {
   left: 21%;
-  top: 426px;
-  width: 390px;
+  top: 342px;
+  width: 360px;
   transform: rotate(-16deg);
   animation-delay: 220ms;
 }
 
 .route-line-electric {
   right: 18%;
-  top: 456px;
-  width: 370px;
+  top: 362px;
+  width: 340px;
   transform: rotate(192deg);
   animation-delay: 440ms;
 }
 
 .office-activity-feed {
   position: absolute;
-  left: 30px;
-  bottom: 30px;
+  left: 24px;
+  bottom: 22px;
   display: grid;
   gap: 8px;
-  width: min(360px, calc(100% - 64px));
+  width: min(320px, calc(100% - 48px));
   border: 1px solid rgba(29, 29, 31, 0.12);
   border-radius: 20px;
-  padding: 14px;
+  padding: 12px;
   color: var(--text);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.66)),
@@ -576,35 +576,35 @@ select:focus-visible {
 }
 
 .pm-desk {
-  top: 72px;
+  top: 62px;
   left: 50%;
-  width: 260px;
-  height: 104px;
+  width: 220px;
+  height: 84px;
   transform: translateX(-50%) rotateX(3deg);
 }
 
 .pm-desk::before {
   left: 50%;
-  bottom: -42px;
-  width: 78px;
-  height: 38px;
+  bottom: -34px;
+  width: 64px;
+  height: 30px;
   transform: translateX(-50%);
 }
 
 .pm-desk::after {
-  left: 26px;
-  top: 18px;
-  width: 44px;
-  height: 28px;
+  left: 22px;
+  top: 15px;
+  width: 36px;
+  height: 22px;
   border-radius: 7px;
   background: var(--surface-solid);
 }
 
 .desk-left,
 .desk-right {
-  bottom: 168px;
-  width: 220px;
-  height: 96px;
+  bottom: 124px;
+  width: 178px;
+  height: 78px;
 }
 
 .desk-left {
@@ -616,49 +616,49 @@ select:focus-visible {
 }
 
 .desk-left::before {
-  right: -48px;
-  top: 28px;
-  width: 42px;
-  height: 42px;
+  right: -36px;
+  top: 24px;
+  width: 30px;
+  height: 30px;
 }
 
 .desk-right::before {
-  left: -48px;
-  top: 28px;
-  width: 42px;
-  height: 42px;
+  left: -36px;
+  top: 24px;
+  width: 30px;
+  height: 30px;
 }
 
 .desk-left::after,
 .desk-right::after {
-  left: 18px;
-  top: 16px;
-  width: 42px;
-  height: 28px;
+  left: 14px;
+  top: 12px;
+  width: 34px;
+  height: 22px;
   border-radius: 7px;
   background: var(--surface-solid);
 }
 
 .meeting-table {
   left: 50%;
-  bottom: 78px;
-  width: 300px;
-  height: 78px;
+  bottom: 52px;
+  width: 250px;
+  height: 62px;
   border-radius: 999px;
   transform: translateX(-50%) rotateX(3deg);
 }
 
 .meeting-table::before {
-  left: 34px;
-  top: -38px;
-  width: 54px;
-  height: 34px;
+  left: 28px;
+  top: -30px;
+  width: 42px;
+  height: 26px;
 }
 
 .discussion-aura {
   position: absolute;
   left: 50%;
-  bottom: 160px;
+  bottom: 124px;
   display: flex;
   gap: 12px;
   transform: translateX(-50%);
@@ -683,10 +683,10 @@ select:focus-visible {
 }
 
 .meeting-table::after {
-  right: 34px;
-  bottom: -38px;
-  width: 54px;
-  height: 34px;
+  right: 28px;
+  bottom: -30px;
+  width: 42px;
+  height: 26px;
 }
 
 .manager-agent {
@@ -694,9 +694,9 @@ select:focus-visible {
   z-index: 3;
   display: grid;
   justify-items: center;
-  gap: 10px;
-  width: 188px;
-  min-height: 330px;
+  gap: 6px;
+  width: 138px;
+  min-height: 236px;
   border: 0;
   border-radius: 18px;
   padding: 0;
@@ -712,10 +712,10 @@ select:focus-visible {
 
 .manager-agent small {
   border-radius: 999px;
-  padding: 5px 10px;
+  padding: 4px 8px;
   color: #ffffff;
   background: var(--accent);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 900;
   box-shadow: 0 8px 22px var(--accent-soft);
 }
@@ -729,30 +729,30 @@ select:focus-visible {
 }
 
 .manager-agent.pm-seat {
-  top: 100px;
+  top: 82px;
   left: 50%;
   transform: translateX(-50%);
 }
 
 .manager-agent.lower-left.busy {
-  left: 13%;
-  bottom: 184px;
+  left: 14%;
+  bottom: 138px;
 }
 
 .manager-agent.lower-right.busy {
-  right: 13%;
-  bottom: 184px;
+  right: 14%;
+  bottom: 138px;
 }
 
 .manager-agent.lower-left.roaming {
   left: 8%;
-  bottom: 24px;
+  bottom: 36px;
   animation: roam-left 5.6s ease-in-out infinite;
 }
 
 .manager-agent.lower-right.roaming {
   right: 8%;
-  bottom: 24px;
+  bottom: 36px;
   animation: roam-right 5.8s ease-in-out infinite;
 }
 
@@ -763,7 +763,7 @@ select:focus-visible {
 .manager-agent.route-pm,
 .manager-agent.route-pm.busy,
 .manager-agent.route-pm.roaming {
-  top: 106px;
+  top: 86px;
   left: 50%;
   bottom: auto;
   right: auto;
@@ -774,18 +774,18 @@ select:focus-visible {
 .manager-agent.route-architecture,
 .manager-agent.route-architecture.busy,
 .manager-agent.route-architecture.roaming {
-  left: 10%;
+  left: 9%;
   right: auto;
-  bottom: 222px;
+  bottom: 168px;
   animation: agent-route-architecture 10.8s var(--ease-spring) infinite;
 }
 
 .manager-agent.route-electric,
 .manager-agent.route-electric.busy,
 .manager-agent.route-electric.roaming {
-  right: 10%;
+  right: 9%;
   left: auto;
-  bottom: 194px;
+  bottom: 148px;
   animation: agent-route-electric 11.2s var(--ease-spring) infinite;
 }
 
@@ -813,15 +813,15 @@ select:focus-visible {
 
 .work-bubble {
   position: absolute;
-  top: -6px;
+  top: -4px;
   left: 50%;
   display: none;
   border: 1px solid rgba(29, 29, 31, 0.16);
   border-radius: 999px;
-  padding: 7px 13px;
+  padding: 6px 10px;
   color: var(--text);
   background: rgba(255, 255, 255, 0.92);
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 900;
   box-shadow: var(--shadow-sm);
   transform: translateX(-50%);
@@ -849,9 +849,9 @@ select:focus-visible {
 .manager-name {
   border: 1px solid transparent;
   border-radius: 999px;
-  padding: 8px 14px;
+  padding: 6px 10px;
   background: rgba(255, 255, 255, 0.9);
-  font-size: 19px;
+  font-size: 14px;
   letter-spacing: 0;
   box-shadow: var(--shadow-sm);
   backdrop-filter: blur(12px);
@@ -863,24 +863,28 @@ select:focus-visible {
 }
 
 .manager-role {
-  max-width: 180px;
+  display: none;
+  max-width: 132px;
   border: 1px solid rgba(29, 29, 31, 0.08);
   border-radius: var(--radius-sm);
-  padding: 8px 10px;
+  padding: 6px 8px;
   background: rgba(255, 255, 255, 0.72);
   line-height: 1.35;
+  font-size: 11px;
   backdrop-filter: blur(10px);
 }
 
 .manager-agent em {
   position: relative;
-  display: inline-block;
-  margin-top: 6px;
+  display: none;
+  max-width: 136px;
+  margin-top: 3px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  padding: 8px 13px;
+  padding: 6px 8px;
   background: var(--surface-elevated);
   font-style: normal;
+  font-size: 11px;
   font-weight: 800;
   box-shadow: var(--shadow-sm);
 }
@@ -888,14 +892,25 @@ select:focus-visible {
 .office-agent-model {
   position: relative;
   display: block;
-  width: 176px;
-  height: 238px;
+  width: 128px;
+  height: 172px;
   margin-bottom: 4px;
   isolation: isolate;
   transform-style: preserve-3d;
   animation: agent-float 2.3s ease-in-out infinite;
+  --agent-scale: 0.72;
   --agent-outline: #2d343b;
   --agent-skin: #ffd4b3;
+}
+
+.agent-scale-shell {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 176px;
+  height: 238px;
+  transform: translateX(-50%) scale(var(--agent-scale));
+  transform-origin: top center;
 }
 
 .office-agent-model.checking {
@@ -2013,11 +2028,11 @@ select:focus-visible {
   }
 
   35% {
-    transform: translate(46px, -18px);
+    transform: translate(76px, -22px);
   }
 
   70% {
-    transform: translate(98px, 2px);
+    transform: translate(142px, 6px);
   }
 }
 
@@ -2028,11 +2043,11 @@ select:focus-visible {
   }
 
   35% {
-    transform: translate(-52px, -20px);
+    transform: translate(-78px, -22px);
   }
 
   70% {
-    transform: translate(-105px, 2px);
+    transform: translate(-146px, 6px);
   }
 }
 
@@ -2069,15 +2084,15 @@ select:focus-visible {
   }
 
   28% {
-    translate: -150px 188px;
+    translate: -190px 126px;
   }
 
   58% {
-    translate: 122px 236px;
+    translate: 156px 188px;
   }
 
   78% {
-    translate: 0 72px;
+    translate: 0 56px;
   }
 }
 
@@ -2088,15 +2103,15 @@ select:focus-visible {
   }
 
   24% {
-    translate: 94px -76px;
+    translate: 120px -90px;
   }
 
   55% {
-    translate: 288px -16px;
+    translate: 360px -20px;
   }
 
   78% {
-    translate: 118px 62px;
+    translate: 180px 88px;
   }
 }
 
@@ -2107,15 +2122,15 @@ select:focus-visible {
   }
 
   22% {
-    translate: -108px -72px;
+    translate: -120px -92px;
   }
 
   52% {
-    translate: -288px -12px;
+    translate: -360px -20px;
   }
 
   76% {
-    translate: -112px 76px;
+    translate: -180px 94px;
   }
 }
 
@@ -2406,7 +2421,7 @@ select:focus-visible {
   }
 
   .office-floor {
-    min-height: 720px;
+    min-height: 640px;
   }
 }
 
@@ -2434,30 +2449,32 @@ select:focus-visible {
   }
 
   .office-floor {
-    min-height: 1280px;
+    min-height: 720px;
     padding: 22px;
   }
 
   .pm-desk {
-    top: 34px;
-    width: min(260px, calc(100% - 44px));
+    top: 30px;
+    width: min(210px, calc(100% - 44px));
+    height: 72px;
   }
 
   .desk-left,
   .desk-right {
     left: 50%;
     right: auto;
-    width: min(250px, calc(100% - 70px));
+    width: min(210px, calc(100% - 70px));
+    height: 72px;
     transform: translateX(-50%);
   }
 
   .desk-left {
-    top: 404px;
+    top: 248px;
     bottom: auto;
   }
 
   .desk-right {
-    top: 756px;
+    top: 458px;
     bottom: auto;
   }
 
@@ -2476,12 +2493,28 @@ select:focus-visible {
   }
 
   .manager-agent {
-    width: 188px;
-    min-height: 310px;
+    width: 120px;
+    min-height: 196px;
+  }
+
+  .office-agent-model {
+    width: 104px;
+    height: 138px;
+    --agent-scale: 0.58;
+  }
+
+  .manager-name {
+    font-size: 13px;
+  }
+
+  .manager-role,
+  .manager-agent em {
+    max-width: 116px;
+    font-size: 10px;
   }
 
   .manager-agent.pm-seat {
-    top: 82px;
+    top: 66px;
     animation: none;
     translate: 0 0;
   }
@@ -2501,7 +2534,7 @@ select:focus-visible {
 
   .manager-agent.lower-left.busy,
   .manager-agent.lower-left.roaming {
-    top: 424px;
+    top: 270px;
     bottom: auto;
     left: 50%;
     right: auto;
@@ -2512,7 +2545,7 @@ select:focus-visible {
 
   .manager-agent.lower-right.busy,
   .manager-agent.lower-right.roaming {
-    top: 776px;
+    top: 480px;
     bottom: auto;
     left: 50%;
     right: auto;

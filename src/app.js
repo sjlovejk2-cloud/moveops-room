@@ -147,32 +147,34 @@ function createCharacter(agent) {
   character.setAttribute("aria-hidden", "true");
 
   character.innerHTML = `
-    <span class="agent-ground-shadow"></span>
-    <span class="agent-status-ring"></span>
-    <span class="agent-name-flag">${agent.shirt}</span>
-    <span class="agent-model-body">
-      <span class="agent-backpack"></span>
-      <span class="agent-ear left"></span>
-      <span class="agent-ear right"></span>
-      <span class="agent-head">
-        <span class="agent-hair"></span>
-        <span class="agent-face-screen">
-          <span class="agent-eye left"></span>
-          <span class="agent-eye right"></span>
-          <span class="agent-mouth"></span>
+    <span class="agent-scale-shell">
+      <span class="agent-ground-shadow"></span>
+      <span class="agent-status-ring"></span>
+      <span class="agent-name-flag">${agent.shirt}</span>
+      <span class="agent-model-body">
+        <span class="agent-backpack"></span>
+        <span class="agent-ear left"></span>
+        <span class="agent-ear right"></span>
+        <span class="agent-head">
+          <span class="agent-hair"></span>
+          <span class="agent-face-screen">
+            <span class="agent-eye left"></span>
+            <span class="agent-eye right"></span>
+            <span class="agent-mouth"></span>
+          </span>
         </span>
+        <span class="agent-neck"></span>
+        <span class="agent-arm left"></span>
+        <span class="agent-arm right"></span>
+        <span class="agent-torso">
+          <span class="agent-collar"></span>
+          <strong>${agent.shirt}</strong>
+          <span class="agent-initial">${agent.face}</span>
+        </span>
+        <span class="agent-tool ${agent.prop}"></span>
+        <span class="agent-leg left"></span>
+        <span class="agent-leg right"></span>
       </span>
-      <span class="agent-neck"></span>
-      <span class="agent-arm left"></span>
-      <span class="agent-arm right"></span>
-      <span class="agent-torso">
-        <span class="agent-collar"></span>
-        <strong>${agent.shirt}</strong>
-        <span class="agent-initial">${agent.face}</span>
-      </span>
-      <span class="agent-tool ${agent.prop}"></span>
-      <span class="agent-leg left"></span>
-      <span class="agent-leg right"></span>
     </span>
   `;
 
