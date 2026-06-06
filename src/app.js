@@ -14,6 +14,7 @@ const agents = [
     motion: "typing",
     look: "neat",
     prop: "blueprint",
+    seat: "lower-left",
   },
   {
     id: "equipment",
@@ -30,6 +31,7 @@ const agents = [
     motion: "walking",
     look: "parted",
     prop: "schedule",
+    seat: "pm-seat",
   },
   {
     id: "electric",
@@ -46,6 +48,30 @@ const agents = [
     motion: "checking",
     look: "round",
     prop: "plug",
+    seat: "lower-right",
+  },
+];
+
+const desks = [
+  {
+    className: "pm-desk",
+    title: "PM 상석",
+    detail: "전체 일정 총괄",
+  },
+  {
+    className: "desk-left",
+    title: "건축 검토석",
+    detail: "도면 / 배치",
+  },
+  {
+    className: "desk-right",
+    title: "전기 확인석",
+    detail: "전원 / 설비",
+  },
+  {
+    className: "meeting-table",
+    title: "마주보는 협의 테이블",
+    detail: "부서 협의",
   },
 ];
 
@@ -105,8 +131,33 @@ function createCharacter(agent) {
   return character;
 }
 
+function getAgentQuestionCount(agent) {
+  return questions.filter((question) => question.agent === agent.name).length + agent.sent;
+}
+
+function createDeskLayer() {
+  const layer = document.createElement("div");
+  layer.className = "desk-layer";
+  layer.setAttribute("aria-hidden", "true");
+
+  desks.forEach((desk) => {
+    const item = document.createElement("span");
+    const title = document.createElement("strong");
+    const detail = document.createElement("small");
+
+    item.className = `office-desk ${desk.className}`;
+    title.textContent = desk.title;
+    detail.textContent = desk.detail;
+    item.append(title, detail);
+    layer.appendChild(item);
+  });
+
+  return layer;
+}
+
 function renderAgents() {
   agentMap.innerHTML = "";
+  agentMap.appendChild(createDeskLayer());
 
   agents.forEach((agent) => {
     const card = document.createElement("button");
@@ -114,8 +165,18 @@ function renderAgents() {
     const role = document.createElement("span");
     const desk = document.createElement("em");
     const status = document.createElement("small");
+    const bubble = document.createElement("b");
+    const pendingCount = getAgentQuestionCount(agent);
+    const isPm = agent.id === "equipment";
+    const isBusy = pendingCount > 0;
 
-    card.className = `manager-agent ${agent.id === selectedAgent.id ? "selected" : ""}`;
+    card.className = [
+      "manager-agent",
+      agent.seat,
+      isPm ? "is-pm" : "",
+      isBusy ? "busy" : "roaming",
+      agent.id === selectedAgent.id ? "selected" : "",
+    ].filter(Boolean).join(" ");
     card.type = "button";
     card.dataset.agentId = agent.id;
     card.setAttribute("aria-label", `${agent.name} 선택`);
@@ -125,9 +186,11 @@ function renderAgents() {
     role.className = "manager-role";
     role.textContent = agent.role;
     desk.textContent = agent.desk;
-    status.textContent = agent.status;
+    status.textContent = isBusy ? `${pendingCount}건 처리중` : agent.status;
+    bubble.className = "work-bubble";
+    bubble.textContent = "Working";
 
-    card.append(createCharacter(agent), status, name, role, desk);
+    card.append(bubble, createCharacter(agent), status, name, role, desk);
     card.addEventListener("click", () => {
       selectedAgent = agent;
       deliveryNotice.textContent = "";
@@ -141,13 +204,15 @@ function renderAgents() {
 }
 
 function renderDetail() {
+  const pendingCount = getAgentQuestionCount(selectedAgent);
+
   detailInitials.textContent = selectedAgent.shirt;
   detailInitials.style.background = selectedAgent.color;
   detailName.textContent = selectedAgent.name;
   detailRole.textContent = selectedAgent.role;
   detailField.textContent = selectedAgent.field;
-  detailTask.textContent = selectedAgent.task;
-  detailOpen.textContent = `${selectedAgent.sent}건`;
+  detailTask.textContent = pendingCount > 0 ? `${selectedAgent.task} / Working` : selectedAgent.task;
+  detailOpen.textContent = `${pendingCount}건`;
 }
 
 function renderQuestions() {
@@ -192,10 +257,10 @@ requestForm.addEventListener("submit", (event) => {
     ...questions,
   ];
 
-  selectedAgent.sent += 1;
   requestText.value = "";
   deliveryNotice.textContent = `${selectedAgent.name}에게 ${requestType.value}이 전달되었습니다.`;
 
+  renderAgents();
   renderDetail();
   renderQuestions();
 });
