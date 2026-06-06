@@ -55,7 +55,7 @@ const agents = [
 const desks = [
   {
     className: "pm-desk",
-    title: "PM 상석",
+    title: "PM 자리",
     detail: "전체 일정 총괄",
   },
   {
