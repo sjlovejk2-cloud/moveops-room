@@ -16,6 +16,9 @@ const agents = [
     look: "neat",
     prop: "blueprint",
     seat: "lower-left",
+    route: "route-architecture",
+    sceneTask: "L3 3521 배치 도면 검토",
+    scenePlace: "건축 데스크",
   },
   {
     id: "equipment",
@@ -34,6 +37,9 @@ const agents = [
     look: "parted",
     prop: "schedule",
     seat: "pm-seat",
+    route: "route-pm",
+    sceneTask: "일정 조율 · Dooray 알림 확인",
+    scenePlace: "PM 허브",
   },
   {
     id: "electric",
@@ -52,6 +58,9 @@ const agents = [
     look: "round",
     prop: "plug",
     seat: "lower-right",
+    route: "route-electric",
+    sceneTask: "전원 위치 및 설비 체크",
+    scenePlace: "전기 QA",
   },
 ];
 
@@ -74,6 +83,29 @@ const desks = [
   {
     className: "meeting-table",
     title: "마주보는 협의 테이블",
+    detail: "부서 협의",
+  },
+];
+
+const officeZones = [
+  {
+    className: "zone-pm",
+    title: "PM Hub",
+    detail: "일정 · 승인 · Dooray",
+  },
+  {
+    className: "zone-architecture",
+    title: "Architecture",
+    detail: "도면 · 좌석 배치",
+  },
+  {
+    className: "zone-electric",
+    title: "Electric QA",
+    detail: "전원 · 설비 확인",
+  },
+  {
+    className: "zone-meeting",
+    title: "Standup",
     detail: "부서 협의",
   },
 ];
@@ -150,6 +182,22 @@ function createDeskLayer() {
   layer.className = "desk-layer";
   layer.setAttribute("aria-hidden", "true");
 
+  const backWall = document.createElement("span");
+  backWall.className = "office-back-wall";
+  layer.appendChild(backWall);
+
+  officeZones.forEach((zone) => {
+    const item = document.createElement("span");
+    const title = document.createElement("strong");
+    const detail = document.createElement("small");
+
+    item.className = `office-zone ${zone.className}`;
+    title.textContent = zone.title;
+    detail.textContent = zone.detail;
+    item.append(title, detail);
+    layer.appendChild(item);
+  });
+
   desks.forEach((desk) => {
     const item = document.createElement("span");
     const title = document.createElement("strong");
@@ -166,6 +214,32 @@ function createDeskLayer() {
   aura.className = "discussion-aura";
   aura.innerHTML = "<i></i><i></i><i></i>";
   layer.appendChild(aura);
+
+  const routeLayer = document.createElement("span");
+  routeLayer.className = "office-route-layer";
+  routeLayer.innerHTML = `
+    <i class="office-route route-line-pm"></i>
+    <i class="office-route route-line-architecture"></i>
+    <i class="office-route route-line-electric"></i>
+  `;
+  layer.appendChild(routeLayer);
+
+  const activityFeed = document.createElement("aside");
+  activityFeed.className = "office-activity-feed";
+  activityFeed.innerHTML = `
+    <strong>Live agent feed</strong>
+    ${agents
+      .map(
+        (agent) => `
+          <span>
+            <b style="background: ${agent.color}"></b>
+            ${agent.shirt} · ${agent.sceneTask}
+          </span>
+        `,
+      )
+      .join("")}
+  `;
+  layer.appendChild(activityFeed);
 
   return layer;
 }
@@ -188,19 +262,20 @@ function renderAgents() {
     card.className = [
       "manager-agent",
       agent.seat,
+      agent.route,
       isPm ? "is-pm" : "",
       isBusy ? "busy" : "roaming",
       agent.id === selectedAgent.id ? "selected" : "",
     ].filter(Boolean).join(" ");
     card.type = "button";
     card.dataset.agentId = agent.id;
-    card.setAttribute("aria-label", `${agent.name} 선택`);
+    card.setAttribute("aria-label", `${agent.name} 선택 · ${agent.scenePlace} · ${agent.sceneTask}`);
 
     name.className = "manager-name";
     name.textContent = agent.name;
     role.className = "manager-role";
     role.textContent = agent.role;
-    desk.textContent = agent.desk;
+    desk.textContent = `${agent.scenePlace} · ${agent.desk}`;
     status.textContent = isBusy ? `${pendingCount}건 처리중` : agent.status;
     bubble.className = "work-bubble";
     bubble.textContent = "Working";

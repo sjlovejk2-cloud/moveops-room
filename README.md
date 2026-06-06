@@ -63,6 +63,14 @@ The long-term direction is a project operations layer for workplace change:
 - AI-assisted conflict detection
 - executive summary generation
 
+## Open-Source Reference
+
+The spatial office direction references the MIT-licensed Claw3D project by Luke The Dev:
+
+- `https://github.com/iamlukethedev/Claw3D`
+
+Claw3D is a full Next.js and React Three Fiber application. MoveOps Room keeps a lightweight dependency-free implementation, but follows the same product pattern of making agent state visible through place, movement, desks, and live activity cues.
+
 ## Development
 
 This version is intentionally dependency-free.

@@ -265,7 +265,7 @@ select:focus-visible {
   min-height: 760px;
   padding: 40px;
   overflow: hidden;
-  perspective: 980px;
+  perspective: 1100px;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0 132px, transparent 132px),
     radial-gradient(circle at 50% 16%, rgba(255, 255, 255, 0.92), transparent 30%),
@@ -274,6 +274,7 @@ select:focus-visible {
     var(--floor);
   background-size: 70px 70px;
   box-shadow: inset 0 44px 80px rgba(255, 255, 255, 0.65);
+  transform-style: preserve-3d;
 }
 
 .office-floor::before {
@@ -314,6 +315,159 @@ select:focus-visible {
   inset: 0;
   z-index: 1;
   pointer-events: none;
+}
+
+.office-back-wall {
+  position: absolute;
+  left: 42px;
+  right: 42px;
+  top: 38px;
+  height: 168px;
+  border: 1px solid rgba(29, 29, 31, 0.08);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.28)),
+    repeating-linear-gradient(90deg, transparent 0 86px, rgba(29, 29, 31, 0.05) 86px 88px);
+  box-shadow: inset 0 -18px 42px rgba(0, 0, 0, 0.05);
+  transform: rotateX(10deg);
+  transform-origin: top;
+}
+
+.office-zone {
+  position: absolute;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  border: 1px solid rgba(29, 29, 31, 0.1);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  color: rgba(29, 29, 31, 0.7);
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+
+.office-zone strong {
+  font-size: 13px;
+}
+
+.office-zone small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.zone-pm {
+  left: 50%;
+  top: 32px;
+  width: 230px;
+  height: 80px;
+  transform: translateX(-50%);
+}
+
+.zone-architecture {
+  left: 7%;
+  top: 250px;
+  width: 210px;
+  height: 82px;
+}
+
+.zone-electric {
+  right: 7%;
+  top: 282px;
+  width: 210px;
+  height: 82px;
+}
+
+.zone-meeting {
+  left: 50%;
+  bottom: 86px;
+  width: 250px;
+  height: 74px;
+  transform: translateX(-50%);
+}
+
+.office-route-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.office-route {
+  position: absolute;
+  display: block;
+  height: 2px;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, transparent, rgba(0, 113, 227, 0.48), transparent);
+  box-shadow: 0 0 22px var(--accent-soft);
+  opacity: 0.72;
+  transform-origin: left center;
+  animation: route-pulse 2.8s ease-in-out infinite;
+}
+
+.route-line-pm {
+  left: 46%;
+  top: 238px;
+  width: 210px;
+  transform: rotate(90deg);
+}
+
+.route-line-architecture {
+  left: 21%;
+  top: 426px;
+  width: 390px;
+  transform: rotate(-16deg);
+  animation-delay: 220ms;
+}
+
+.route-line-electric {
+  right: 18%;
+  top: 456px;
+  width: 370px;
+  transform: rotate(192deg);
+  animation-delay: 440ms;
+}
+
+.office-activity-feed {
+  position: absolute;
+  left: 32px;
+  bottom: 28px;
+  display: grid;
+  gap: 8px;
+  width: min(340px, calc(100% - 64px));
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.74);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+
+.office-activity-feed strong {
+  color: var(--accent);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.office-activity-feed span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.office-activity-feed b {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px rgba(0, 113, 227, 0.08);
 }
 
 .office-desk {
@@ -540,6 +694,35 @@ select:focus-visible {
 
 .manager-agent.is-pm.roaming {
   animation: pm-seat-focus 4s ease-in-out infinite;
+}
+
+.manager-agent.route-pm,
+.manager-agent.route-pm.busy,
+.manager-agent.route-pm.roaming {
+  top: 106px;
+  left: 50%;
+  bottom: auto;
+  right: auto;
+  animation: agent-route-pm 9.8s var(--ease-spring) infinite;
+  transform: translateX(-50%);
+}
+
+.manager-agent.route-architecture,
+.manager-agent.route-architecture.busy,
+.manager-agent.route-architecture.roaming {
+  left: 10%;
+  right: auto;
+  bottom: 222px;
+  animation: agent-route-architecture 10.8s var(--ease-spring) infinite;
+}
+
+.manager-agent.route-electric,
+.manager-agent.route-electric.busy,
+.manager-agent.route-electric.roaming {
+  right: 10%;
+  left: auto;
+  bottom: 194px;
+  animation: agent-route-electric 11.2s var(--ease-spring) infinite;
 }
 
 .manager-agent.busy .mini-character {
@@ -1191,6 +1374,76 @@ select:focus-visible {
   }
 }
 
+@keyframes route-pulse {
+  0%,
+  100% {
+    opacity: 0.34;
+    filter: blur(0);
+  }
+
+  50% {
+    opacity: 0.92;
+    filter: blur(0.2px);
+  }
+}
+
+@keyframes agent-route-pm {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  28% {
+    translate: -150px 188px;
+  }
+
+  58% {
+    translate: 122px 236px;
+  }
+
+  78% {
+    translate: 0 72px;
+  }
+}
+
+@keyframes agent-route-architecture {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  24% {
+    translate: 94px -76px;
+  }
+
+  55% {
+    translate: 288px -16px;
+  }
+
+  78% {
+    translate: 118px 62px;
+  }
+}
+
+@keyframes agent-route-electric {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  22% {
+    translate: -108px -72px;
+  }
+
+  52% {
+    translate: -288px -12px;
+  }
+
+  76% {
+    translate: -112px 76px;
+  }
+}
+
 .contact-panel {
   display: grid;
   align-content: start;
@@ -1445,6 +1698,11 @@ select:focus-visible {
       linear-gradient(135deg, rgba(44, 44, 46, 0.86), rgba(28, 28, 30, 0.78));
   }
 
+  .office-zone,
+  .office-activity-feed {
+    background: rgba(44, 44, 46, 0.76);
+  }
+
   .office-floor::before,
   .manager-name,
   .manager-role,
@@ -1532,6 +1790,12 @@ select:focus-visible {
     display: none;
   }
 
+  .office-zone,
+  .office-route-layer,
+  .office-activity-feed {
+    display: none;
+  }
+
   .discussion-aura {
     display: none;
   }
@@ -1543,6 +1807,21 @@ select:focus-visible {
 
   .manager-agent.pm-seat {
     top: 82px;
+    animation: none;
+    translate: 0 0;
+  }
+
+  .manager-agent.route-pm,
+  .manager-agent.route-pm.busy,
+  .manager-agent.route-pm.roaming,
+  .manager-agent.route-architecture,
+  .manager-agent.route-architecture.busy,
+  .manager-agent.route-architecture.roaming,
+  .manager-agent.route-electric,
+  .manager-agent.route-electric.busy,
+  .manager-agent.route-electric.roaming {
+    animation: none;
+    translate: 0 0;
   }
 
   .manager-agent.lower-left.busy,
@@ -1552,6 +1831,7 @@ select:focus-visible {
     left: 50%;
     right: auto;
     animation: none;
+    translate: 0 0;
     transform: translateX(-50%);
   }
 
@@ -1562,6 +1842,7 @@ select:focus-visible {
     left: 50%;
     right: auto;
     animation: none;
+    translate: 0 0;
     transform: translateX(-50%);
   }
 
