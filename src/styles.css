@@ -37,9 +37,9 @@ button {
 .control-room {
   display: grid;
   gap: 18px;
-  width: min(1480px, 100%);
+  width: min(1680px, 100%);
   margin: 0 auto;
-  padding: 22px;
+  padding: 24px;
 }
 
 .hero-header {
@@ -159,7 +159,7 @@ button {
 
 .main-board {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 390px;
+  grid-template-columns: minmax(0, 1fr) 430px;
   gap: 18px;
   align-items: stretch;
 }
@@ -203,7 +203,7 @@ button {
 
 .office-floor {
   position: relative;
-  min-height: 660px;
+  min-height: 720px;
   padding: 38px;
   overflow: hidden;
   perspective: 980px;
@@ -1121,6 +1121,8 @@ button {
   align-content: start;
   gap: 18px;
   padding: 20px;
+  position: sticky;
+  top: 18px;
 }
 
 .manager-heading {
@@ -1191,6 +1193,27 @@ button {
 .request-form select:focus {
   outline: 3px solid rgba(19, 123, 115, 0.16);
   border-color: var(--teal);
+}
+
+.dooray-preview {
+  display: grid;
+  gap: 7px;
+  border: 1px solid rgba(19, 123, 115, 0.24);
+  border-radius: 8px;
+  padding: 12px;
+  background: rgba(19, 123, 115, 0.08);
+}
+
+.dooray-preview span {
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.dooray-preview strong {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.45;
 }
 
 .form-grid {
@@ -1296,6 +1319,10 @@ button {
   .main-board,
   .bottom-grid {
     grid-template-columns: 1fr;
+  }
+
+  .contact-panel {
+    position: static;
   }
 
   .office-floor {

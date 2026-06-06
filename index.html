@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>본관 사무공간 개선 상황판</title>
-    <link rel="stylesheet" href="src/styles.css?v=7">
+    <link rel="stylesheet" href="src/styles.css?v=8">
   </head>
   <body>
     <main class="control-room">
@@ -74,6 +74,10 @@
                 <dd id="detailField">설비</dd>
               </div>
               <div>
+                <dt>Dooray</dt>
+                <dd id="detailMention">@김진광</dd>
+              </div>
+              <div>
                 <dt>현재 업무</dt>
                 <dd id="detailTask">전체 일정 총괄 및 사전 협의</dd>
               </div>
@@ -108,6 +112,11 @@
               </div>
             </div>
 
+            <div class="dooray-preview" aria-label="Dooray 알림 미리보기">
+              <span>Dooray 알림</span>
+              <strong id="doorayPreview">@김진광 (요청사항)</strong>
+            </div>
+
             <button class="primary-button" type="submit">담당자에게 전달</button>
             <p class="delivery-notice" id="deliveryNotice" role="status"></p>
           </form>
@@ -138,6 +147,6 @@
       </section>
     </main>
 
-    <script src="src/app.js?v=7"></script>
+    <script src="src/app.js?v=8"></script>
   </body>
 </html>

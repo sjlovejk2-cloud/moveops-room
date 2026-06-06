@@ -5,6 +5,7 @@ const agents = [
     face: "조",
     name: "조민수 전문원",
     field: "건축",
+    mention: "@조민수",
     role: "건축 / 사무공간 배치 검토",
     task: "L3 사무공간 배치 검토 지원",
     status: "협의",
@@ -22,6 +23,7 @@ const agents = [
     face: "김",
     name: "김진광 전문원",
     field: "설비",
+    mention: "@김진광",
     role: "설비 / 전체 일정 총괄",
     task: "전체 일정 총괄 및 사전 협의",
     status: "진행",
@@ -39,6 +41,7 @@ const agents = [
     face: "유",
     name: "유병철 전문원",
     field: "전기",
+    mention: "@유병철",
     role: "전기 / 전원 및 전기설비 검토",
     task: "전원 위치 및 전기설비 요청 접수",
     status: "접수",
@@ -80,6 +83,7 @@ const detailInitials = document.querySelector("#detailInitials");
 const detailName = document.querySelector("#detailName");
 const detailRole = document.querySelector("#detailRole");
 const detailField = document.querySelector("#detailField");
+const detailMention = document.querySelector("#detailMention");
 const detailTask = document.querySelector("#detailTask");
 const detailOpen = document.querySelector("#detailOpen");
 const requestForm = document.querySelector("#requestForm");
@@ -89,12 +93,14 @@ const requestPhase = document.querySelector("#requestPhase");
 const requestList = document.querySelector("#requestList");
 const myRequestCount = document.querySelector("#myRequestCount");
 const deliveryNotice = document.querySelector("#deliveryNotice");
+const doorayPreview = document.querySelector("#doorayPreview");
 
 let selectedAgent = agents[1];
 let questions = [
   {
     agent: "조민수 전문원",
     field: "건축",
+    mention: "@조민수",
     type: "요청",
     phase: "2단계",
     text: "김우중 선임 L3 이전 관련 사무공간 배치 검토 요청",
@@ -220,8 +226,18 @@ function renderDetail() {
   detailName.textContent = selectedAgent.name;
   detailRole.textContent = selectedAgent.role;
   detailField.textContent = selectedAgent.field;
+  detailMention.textContent = selectedAgent.mention;
   detailTask.textContent = pendingCount > 0 ? `${selectedAgent.task} / Working` : selectedAgent.task;
   detailOpen.textContent = `${pendingCount}건`;
+  renderDoorayPreview();
+}
+
+function getDoorayText(agent, text) {
+  return `${agent.mention} (${text || "요청사항"})`;
+}
+
+function renderDoorayPreview() {
+  doorayPreview.textContent = getDoorayText(selectedAgent, requestText.value.trim());
 }
 
 function renderQuestions() {
@@ -235,7 +251,7 @@ function renderQuestions() {
     const text = document.createElement("p");
     const owner = document.createElement("strong");
 
-    meta.textContent = `${question.phase} / ${question.type} / ${question.agent}`;
+    meta.textContent = `${question.phase} / ${question.type} / ${question.agent} / ${question.status}`;
     text.textContent = question.text;
     owner.textContent = question.field;
 
@@ -245,7 +261,30 @@ function renderQuestions() {
   });
 }
 
-requestForm.addEventListener("submit", (event) => {
+async function sendDoorayNotification(question) {
+  if (window.location.protocol === "file:") {
+    return { ok: true, delivered: false, reason: "static-file" };
+  }
+
+  const response = await fetch("/api/requests", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(question),
+  });
+
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(result.error || "Dooray notification failed");
+  }
+
+  return result;
+}
+
+requestText.addEventListener("input", renderDoorayPreview);
+
+requestForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const text = requestText.value.trim();
@@ -254,20 +293,38 @@ requestForm.addEventListener("submit", (event) => {
     return;
   }
 
+  const question = {
+    agent: selectedAgent.name,
+    field: selectedAgent.field,
+    mention: selectedAgent.mention,
+    type: requestType.value,
+    phase: requestPhase.value,
+    text,
+    status: "알림 전송중",
+  };
+
   questions = [
-    {
-      agent: selectedAgent.name,
-      field: selectedAgent.field,
-      type: requestType.value,
-      phase: requestPhase.value,
-      text,
-      status: "전달됨",
-    },
+    question,
     ...questions,
   ];
 
   requestText.value = "";
-  deliveryNotice.textContent = `${selectedAgent.name}에게 ${requestType.value}이 전달되었습니다.`;
+  deliveryNotice.textContent = `${selectedAgent.name}에게 접수되었습니다. Dooray 알림 전송 중입니다.`;
+
+  renderAgents();
+  renderDetail();
+  renderQuestions();
+
+  try {
+    const result = await sendDoorayNotification(question);
+    question.status = result.delivered ? "Dooray 알림" : "화면 저장";
+    deliveryNotice.textContent = result.delivered
+      ? `${question.mention} 알림이 전송되었습니다.`
+      : "요청은 접수되었습니다. Dooray webhook 설정 후 알림이 전송됩니다.";
+  } catch (error) {
+    question.status = "알림 실패";
+    deliveryNotice.textContent = "요청은 접수되었지만 Dooray 알림 전송에 실패했습니다.";
+  }
 
   renderAgents();
   renderDetail();

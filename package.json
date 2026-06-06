@@ -1,0 +1,12 @@
+{
+  "name": "moveops-room",
+  "version": "0.1.0",
+  "description": "Visual office relocation request board with Dooray notification support.",
+  "license": "MIT",
+  "private": false,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}

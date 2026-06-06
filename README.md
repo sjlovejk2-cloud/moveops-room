@@ -21,7 +21,7 @@ The hard part is not collecting opinions. The hard part is keeping ownership, st
 
 ## Prototype
 
-Open `index.html` in a browser.
+Open `index.html` in a browser for the UI-only prototype, or run the included server when Dooray notifications are needed.
 
 The current prototype includes:
 
@@ -65,16 +65,19 @@ The long-term direction is a project operations layer for workplace change:
 
 ## Development
 
-This first version is intentionally dependency-free.
+This version is intentionally dependency-free.
+
+For UI-only use:
 
 ```bash
 open index.html
 ```
 
-For a local web server:
+For a local web server with request notification support:
 
 ```bash
-python3 -m http.server 4173
+cp .env.example .env.local
+npm start
 ```
 
 Then open:
@@ -82,6 +85,14 @@ Then open:
 ```text
 http://localhost:4173
 ```
+
+Set `DOORAY_WEBHOOK_URL` in `.env.local` to the Incoming Webhook URL of the Dooray room. Submitted requests are sent through the server as:
+
+```text
+@김진광 (요청사항)
+```
+
+The webhook URL is intentionally kept server-side and is ignored by git through `.env.local`.
 
 ## License
 
