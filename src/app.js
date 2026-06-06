@@ -142,32 +142,38 @@ let questions = [
 
 function createCharacter(agent) {
   const character = document.createElement("span");
-  character.className = `mini-character ${agent.motion} look-${agent.look}`;
+  character.className = `office-agent-model ${agent.motion} model-${agent.look}`;
+  character.style.setProperty("--agent-color", agent.color);
   character.setAttribute("aria-hidden", "true");
 
   character.innerHTML = `
-    <span class="mini-shadow"></span>
-    <span class="mini-hair-back"></span>
-    <span class="mini-head">
-      <span class="mini-hair"></span>
-      <span class="mini-bangs"></span>
-      <span class="mini-sideburn left"></span>
-      <span class="mini-sideburn right"></span>
-      <span class="mini-eye left"></span>
-      <span class="mini-eye right"></span>
-      <span class="mini-cheek left"></span>
-      <span class="mini-cheek right"></span>
-      <span class="mini-mouth"></span>
+    <span class="agent-ground-shadow"></span>
+    <span class="agent-status-ring"></span>
+    <span class="agent-name-flag">${agent.shirt}</span>
+    <span class="agent-model-body">
+      <span class="agent-backpack"></span>
+      <span class="agent-ear left"></span>
+      <span class="agent-ear right"></span>
+      <span class="agent-head">
+        <span class="agent-hair"></span>
+        <span class="agent-face-screen">
+          <span class="agent-eye left"></span>
+          <span class="agent-eye right"></span>
+          <span class="agent-mouth"></span>
+        </span>
+      </span>
+      <span class="agent-neck"></span>
+      <span class="agent-arm left"></span>
+      <span class="agent-arm right"></span>
+      <span class="agent-torso">
+        <span class="agent-collar"></span>
+        <strong>${agent.shirt}</strong>
+        <span class="agent-initial">${agent.face}</span>
+      </span>
+      <span class="agent-tool ${agent.prop}"></span>
+      <span class="agent-leg left"></span>
+      <span class="agent-leg right"></span>
     </span>
-    <span class="mini-arm left"></span>
-    <span class="mini-arm right"></span>
-    <span class="mini-body" style="background: ${agent.color}">
-      <span class="mini-collar"></span>
-      <strong>${agent.shirt}</strong>
-      <span class="mini-face-mark">${agent.face}</span>
-    </span>
-    <span class="mini-prop ${agent.prop}"></span>
-    <span class="mini-legs"><i></i><i></i></span>
   `;
 
   return character;
