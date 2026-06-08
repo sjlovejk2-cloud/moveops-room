@@ -4,41 +4,25 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>본관 사무공간 개선 상황판</title>
-    <link rel="stylesheet" href="src/styles.css?v=12">
+    <link rel="stylesheet" href="src/styles.css?v=13">
   </head>
   <body>
     <main class="control-room">
       <header class="hero-header">
         <div class="hero-copy">
           <p class="eyebrow">시설운영팀 안내</p>
-          <h1>본관 사무공간 개선 상황판</h1>
-          <p>담당자를 선택하고 사무공간 이전 관련 요청이나 질문을 바로 남기세요.</p>
+          <h1>본관 사무공간 이전 운영판</h1>
+          <p>담당자별 요청, 막힘, 결정 필요 항목을 한 화면에서 조율합니다.</p>
         </div>
 
         <aside class="pm-box" aria-label="총괄 담당자">
-          <p class="eyebrow">PM</p>
+          <p class="eyebrow">Command</p>
           <strong>김진광 전문원</strong>
-          <span>전체 일정 총괄 및 사전 협의 담당</span>
+          <span>전체 일정 총괄 · Dooray 알림 · 결정 큐 관리</span>
         </aside>
       </header>
 
-      <section class="status-strip" aria-label="이전 진행상황">
-        <article class="phase-card active">
-          <span>1단계</span>
-          <strong>6월 말 예정</strong>
-          <p>청정수소연구단 이관영 박사님 L5 이동</p>
-        </article>
-        <article class="phase-card">
-          <span>2단계</span>
-          <strong>L3 3521</strong>
-          <p>융합정책팀 이동 및 사무공간 배치 검토</p>
-        </article>
-        <article class="phase-card">
-          <span>3단계</span>
-          <strong>추후 협의</strong>
-          <p>AIX전략실 및 국제사업기획팀 이동</p>
-        </article>
-      </section>
+      <section class="status-strip" id="statusStrip" aria-label="이전 진행상황"></section>
 
       <section class="main-board">
         <section class="office-scene" aria-label="시설운영팀 가상 사무실">
@@ -91,6 +75,7 @@
           <form class="request-form" id="requestForm">
             <label for="requestText">요청/질문사항</label>
             <textarea id="requestText" name="requestText" rows="5" placeholder="예: L3 이전 좌석 쪽 전원 위치 확인이 필요합니다."></textarea>
+            <div class="template-row" id="templateRow" aria-label="빠른 요청 템플릿"></div>
 
             <div class="form-grid">
               <div>
@@ -116,6 +101,7 @@
               <span>Dooray 알림</span>
               <strong id="doorayPreview">@김진광 (요청사항)</strong>
             </div>
+            <div class="smart-route" id="smartRoute" aria-live="polite"></div>
 
             <button class="primary-button" type="submit">담당자에게 전달</button>
             <p class="delivery-notice" id="deliveryNotice" role="status"></p>
@@ -124,21 +110,17 @@
       </section>
 
       <section class="bottom-grid">
-        <article class="info-panel">
-          <p class="eyebrow">부서별 협조</p>
-          <h2>먼저 확정할 사항</h2>
-          <ul class="plain-list">
-            <li><span>각 부서 사전 자리 배치 완료</span><strong>공통</strong></li>
-            <li><span>부서별 이사업체 직접 선정</span><strong>공통</strong></li>
-            <li><span>김우중 선임 L3 사무공간 배치 검토</span><strong>2단계</strong></li>
-          </ul>
+        <article class="info-panel radar-panel">
+          <p class="eyebrow">Risk Radar</p>
+          <h2>결정/막힘 레이더</h2>
+          <div class="risk-board" id="riskBoard"></div>
         </article>
 
         <article class="info-panel questions-panel">
           <div class="panel-heading">
             <div>
-              <p class="eyebrow">질문사항</p>
-              <h2>담당자에게 전달된 내용</h2>
+              <p class="eyebrow">Action Queue</p>
+              <h2>요청 처리 큐</h2>
             </div>
             <strong id="myRequestCount">0</strong>
           </div>
@@ -147,6 +129,6 @@
       </section>
     </main>
 
-    <script src="src/app.js?v=12"></script>
+    <script src="src/app.js?v=13"></script>
   </body>
 </html>
